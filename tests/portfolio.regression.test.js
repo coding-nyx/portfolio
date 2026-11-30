@@ -202,6 +202,8 @@ test('freelance startup work stays undated while confirmed employment keeps vali
     (item) => item.company === 'Servion Global Solutions',
   );
   assert.ok(experienceData.indexOf(freelanceWork) < experienceData.indexOf(firstInternship));
+  assert.equal(firstInternship.id, 'servion-internship');
+  assert.equal(firstInternship.description, 'Web development with an enterprise software team.');
 
   for (const role of experienceData.filter((item) => item !== freelanceWork)) {
     const range = careerRange(role);

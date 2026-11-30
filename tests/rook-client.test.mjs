@@ -574,3 +574,20 @@ test('long Unicode history stays within the request byte budget without losing t
   assert.ok(sent.every((message) => Object.keys(message).join(',') === 'role,content'));
   assert.ok(sent.length < 12);
 });
+
+test('Rook shares the Servion and testing updates with online and fallback visitors', () => {
+  const facts = JSON.parse(systemPrompt.split('AUTHORITATIVE FACTS:\n')[1]);
+  const servion = facts.experience.find(({ company }) => company === 'Servion Global Solutions');
+  assert.equal(servion.description, 'Web development with an enterprise software team.');
+  assert.match(
+    generateFallbackResponse('What did Raj do at Servion?'),
+    /Web development with an enterprise software team/,
+  );
+  const testing = ['XCUITest', 'Unit testing', 'UI Automator', 'Appium'];
+  assert.deepEqual(
+    facts.skills.filter((skill) => skill.category === 'Testing').map(({ name }) => name),
+    testing,
+  );
+  for (const name of testing)
+    assert.ok(generateFallbackResponse('Does Raj know Appium?').includes(name));
+});

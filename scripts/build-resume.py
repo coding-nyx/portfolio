@@ -27,10 +27,11 @@ out.mkdir(parents=True, exist_ok=True)
 
 data = json.loads(subprocess.run(
     ["node", "--input-type=module", "-e",
-     "import {profileData,experienceData,projects} from './src/data/portfolio.js';"
-     "console.log(JSON.stringify({profileData,experienceData,projects}));"],
+     "import {profileData,experienceData,projects,mobileTestingSkills} from './src/data/portfolio.js';"
+     "console.log(JSON.stringify({profileData,experienceData,projects,mobileTestingSkills}));"],
     cwd=ROOT, text=True, capture_output=True, check=True).stdout)
-profile, roles, projects = data["profileData"], data["experienceData"], data["projects"]
+profile, roles = data["profileData"], data["experienceData"]
+testing_skills = [skill["name"] for skill in data["mobileTestingSkills"]]
 
 
 def text(value):
@@ -103,13 +104,17 @@ def build():
         elif role.get("id") == "college-startup-work":
             story.append(para(text("Freelance · Built Android and React apps for startups"), "secondary"))
 
-    story.append(para(text("Servion Global Solutions · Intern · Nov - Dec 2019 · Web development"), "secondary"))
+    servion = next(role for role in roles if role.get("id") == "servion-internship")
+    story.append(para(text(
+        f'{servion["company"]} · {servion["role"]} · {servion["dates"]} · {servion["description"]}'
+    ), "secondary"))
 
     section("Technical skills")
     story.append(para(
         "<b>iOS:</b> Swift, UIKit, SwiftUI, Core Data, Core Animation, Core Graphics, Core Text, Swift Package Manager, Instruments"
         "<br/><b>Android:</b> Kotlin, Jetpack Compose"
         "<br/><b>Web:</b> TypeScript, React, REST APIs · <b>General:</b> Concurrency"
+        + "<br/><b>Testing:</b> " + text(", ".join(testing_skills))
     ))
 
     expected_links = {url for _, url in contacts}
@@ -132,7 +137,7 @@ def build():
     required = (
         "Core Animation", "Core Data", "Core Graphics", "Core Text",
         socials["email"], "cached layout attributes", "Servion Global Solutions",
-        "Sri Sairam Engineering College",
+        servion["description"], "Sri Sairam Engineering College", *testing_skills,
     )
     for phrase in required:
         if phrase not in extracted:

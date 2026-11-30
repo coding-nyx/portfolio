@@ -9,7 +9,7 @@ export const SKILL_GROUPS = [
   },
   {
     name: 'Systems & tooling',
-    skills: skillsData.filter((s) => ['AI', 'OS', 'General'].includes(s.category)),
+    skills: skillsData.filter((s) => ['AI', 'OS', 'General', 'Testing'].includes(s.category)),
     className: 'systems',
   },
 ];

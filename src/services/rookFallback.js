@@ -4,6 +4,7 @@ import {
   experienceData,
   projects,
   skillsData,
+  mobileTestingSkills,
   awardsData,
   certificationsData,
   achievementsData,
@@ -143,6 +144,18 @@ export function generateFallbackResponse(messagesInput) {
   }
   if (/\bcore (animation|data|graphics|text)\b/.test(query)) {
     return publicText(experienceData[0].frameworkExperience);
+  }
+  if (/\bservion\b/.test(query)) {
+    const role = experienceData.find(({ id }) => id === 'servion-internship');
+    return `**${role.company} · ${role.role} · ${role.dates}**\n\n${publicText(role.description)}`;
+  }
+  if (
+    /\b(xcuitest|unit tests?|unit testing|ui ?automator|appium|test(?:ing)? skills|mobile testing)\b/.test(
+      query,
+    )
+  ) {
+    const names = mobileTestingSkills.map(({ name }) => name);
+    return `Raj lists ${names.slice(0, -1).join(', ')}, and ${names.at(-1)}. The portfolio doesn’t attribute these skills to a specific app, project, or test outcome.`;
   }
   const sheetQuestion =
     /spreadsheet|sheetview|collectionviewlayout|reindex|stutter|layout cach|scrolling performance/.test(

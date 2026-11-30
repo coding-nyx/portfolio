@@ -313,11 +313,12 @@ export const experienceData = [
       'Built Android applications and React web apps for startups through freelance projects.',
   },
   {
+    id: 'servion-internship',
     company: 'Servion Global Solutions',
     role: 'Intern',
     dates: 'Nov 2019 - Dec 2019',
     type: 'Internship',
-    description: 'Internship with an enterprise software team.',
+    description: 'Web development with an enterprise software team.',
   },
 ];
 
@@ -612,7 +613,15 @@ export const projects = [
   },
 ];
 
+export const mobileTestingSkills = [
+  { id: 'xcuitest', name: 'XCUITest', evidence: 'iOS UI test automation.' },
+  { id: 'unit-testing', name: 'Unit testing', evidence: 'Testing individual units of code.' },
+  { id: 'uiautomator', name: 'UI Automator', evidence: 'Android UI test automation.' },
+  { id: 'appium', name: 'Appium', evidence: 'Cross-platform mobile UI test automation.' },
+];
+
 export const skillsData = [
+  ...mobileTestingSkills.map((skill) => ({ ...skill, category: 'Testing' })),
   {
     id: 'concurrency',
     name: 'Concurrency',
