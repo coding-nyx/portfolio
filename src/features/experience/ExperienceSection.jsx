@@ -22,6 +22,14 @@ export default function ExperienceSection() {
         'kanban-column-layout',
       ].includes(item.id),
     ) || [];
+  const priorities = [
+    'production-app-revamp',
+    'reusable-product-ui',
+    'platform-library-integration',
+    'component-integration-mcp',
+    'ai-sdlc-prototype',
+    'release-and-quality',
+  ];
   return (
     <div className="port-section experience-d" data-design="Experience D">
       <h2 id="h-experience" tabIndex={-1}>
@@ -122,11 +130,14 @@ export default function ExperienceSection() {
           {role.projects && (
             <ul>
               {role.projects
-                .filter((item) => !notes.includes(item))
+                .filter(
+                  (item) => !notes.includes(item) && item.id !== 'component-integration-support',
+                )
+                .sort((a, b) => priorities.indexOf(a.id) - priorities.indexOf(b.id))
                 .map((item) => (
                   <li key={item.name}>
                     <b>{item.name}</b>
-                    <p>{publicText(item.desc)}</p>
+                    <p>{publicText(item.displayDesc || item.desc)}</p>
                     {item.details && (
                       <MotionDetails className="career-work-details">
                         <summary>

@@ -84,7 +84,7 @@ test('current certificate styling and named credential links stay scoped to curr
   assert.match(source, /import '\.\/archive\.css';/);
   assert.match(
     source,
-    /current\.map\(\(item\) => \(\s*<CertificationCard key=\{item\.name\} item=\{item\} current \/>/s,
+    /featured\.map\(\(item\) => \(\s*<CertificationCard key=\{item\.name\} item=\{item\} current \/>/s,
   );
   assert.match(
     source,
@@ -100,7 +100,7 @@ test('current certificate styling and named credential links stay scoped to curr
   );
   assert.equal(source.includes('<h4>{item.name}</h4>'), true);
   assert.equal(source.includes('<h3>{item.name}</h3>'), true);
-  assert.equal((source.match(/<CertificationCard /g) || []).length, 2);
+  assert.equal((source.match(/<CertificationCard /g) || []).length, 3);
 });
 
 test('The AI-native SDLC playbook has no credential link and stays in Current', async () => {

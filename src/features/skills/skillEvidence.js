@@ -9,7 +9,7 @@ export const SKILL_GROUPS = [
   },
   {
     name: 'Systems & tooling',
-    skills: skillsData.filter((s) => ['AI', 'OS'].includes(s.category)),
+    skills: skillsData.filter((s) => ['AI', 'OS', 'General'].includes(s.category)),
     className: 'systems',
   },
 ];
@@ -29,12 +29,15 @@ export function usedIn(skill) {
     ];
   if (/Catalyst/.test(skill.name))
     return [{ label: 'MCP hosting, internal docs and issue tracking', href: '#skills' }];
+  if (skill.experience === 'zoho-ios')
+    return [{ label: 'Zoho · iOS apps and components', href: '#experience' }];
   return projects
     .filter((p) =>
       p.tags.some(
         (t) =>
-          skill.name.toLowerCase().includes(t.toLowerCase()) ||
-          t.toLowerCase().includes(skill.name.split(' / ')[0].toLowerCase()),
+          t.length > 2 &&
+          (skill.name.toLowerCase().includes(t.toLowerCase()) ||
+            t.toLowerCase().includes(skill.name.split(' / ')[0].toLowerCase())),
       ),
     )
     .map((p) => ({ label: p.name, href: '#projects' }));

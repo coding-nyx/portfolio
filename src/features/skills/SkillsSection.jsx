@@ -85,18 +85,18 @@ export default function SkillsSection() {
                   </button>
                 </div>
                 {selected.evidence && <p>{selected.evidence}</p>}
-                <dl>
-                  <dt>Used in</dt>
-                  <dd>
-                    {used.length
-                      ? used.map((item) => (
-                          <a key={item.label} href={item.href}>
-                            {item.label} ↗
-                          </a>
-                        ))
-                      : 'Listed in my portfolio stack.'}
-                  </dd>
-                </dl>
+                {used.length > 0 && (
+                  <dl>
+                    <dt>Used in</dt>
+                    <dd>
+                      {used.map((item) => (
+                        <a key={item.label} href={item.href}>
+                          {item.label} ↗
+                        </a>
+                      ))}
+                    </dd>
+                  </dl>
+                )}
               </div>
             )}
           </section>

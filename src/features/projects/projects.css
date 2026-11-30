@@ -320,6 +320,11 @@
   object-fit: cover;
   object-position: center top;
 }
+@media (min-width: 901px) {
+  .project-featured-grid .island-list-card > img[data-image-layout='portrait'] {
+    object-position: center 18%;
+  }
+}
 .project-screenshot img[data-image-layout='portrait'] {
   aspect-ratio: 16 / 9;
   object-position: center top;
@@ -447,12 +452,6 @@
   flex-wrap: wrap;
   gap: 24px;
 }
-.after-hours .projects-heading .port-eyebrow {
-  font-size: var(--study-text-caption, 12px);
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
-}
 .after-hours .projects-heading h2 {
   margin: 0;
 }
@@ -508,9 +507,6 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 20px;
-  }
-  .after-hours .projects-heading .port-eyebrow {
-    margin-bottom: 8px;
   }
   .after-hours .project-view-controls {
     width: 100%;

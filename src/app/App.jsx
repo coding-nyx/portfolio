@@ -59,10 +59,10 @@ export default function App() {
           <Chapter id="entry" full>
             <HeroSection resumeUrl={RESUME_URL} />
           </Chapter>
-          <Chapter id="bio" number="02" label="The person behind the work">
+          <Chapter id="bio" number="02" label="About">
             <BioSection />
           </Chapter>
-          <Chapter id="experience" number="03" label="Professional work">
+          <Chapter id="experience" number="03" label="iOS at Zoho">
             <ExperienceSection />
           </Chapter>
           <Chapter id="projects" className="study-project-chapter">
@@ -71,19 +71,19 @@ export default function App() {
               <ProjectsSection />
             </div>
           </Chapter>
-          <Chapter id="skills" number="05" label="The working toolkit">
+          <Chapter id="skills" number="05" label="Frameworks and tools">
             <SkillsSection />
           </Chapter>
-          <Chapter id="achievements" number="06" label="Learning along the way">
+          <Chapter id="achievements" number="06" label="Courses and hackathons">
             <AchievementsSection />
           </Chapter>
-          <Chapter id="resume" number="07" label="The concise version">
+          <Chapter id="resume" number="07" label="PDF">
             <ResumeSection resumeUrl={RESUME_URL} />
           </Chapter>
-          <Chapter id="personal" number="08" label="Away from the keyboard">
+          <Chapter id="personal" number="08" label="Races and interests">
             <PersonalSection />
           </Chapter>
-          <Chapter id="contact" number="09" label="Start a conversation">
+          <Chapter id="contact" number="09" label="Work enquiries">
             <ContactSection />
           </Chapter>
         </main>

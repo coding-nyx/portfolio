@@ -141,6 +141,9 @@ export function generateFallbackResponse(messagesInput) {
   if (/releases?|bug fixes|feature (?:additions|inclusions)|product delivery/.test(query)) {
     return `**Production iOS delivery**\n\n${publicText(profileData.deliverySummary)}`;
   }
+  if (/\bcore (animation|data|graphics|text)\b/.test(query)) {
+    return publicText(experienceData[0].frameworkExperience);
+  }
   const sheetQuestion =
     /spreadsheet|sheetview|collectionviewlayout|reindex|stutter|layout cach|scrolling performance/.test(
       query,

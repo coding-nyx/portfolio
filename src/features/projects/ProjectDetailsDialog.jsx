@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import SpringAction from '../../shared/ui/SpringAction.jsx';
+import MotionDetails from '../../shared/ui/MotionDetails.jsx';
 
 export function ProjectSourceLinks({ project }) {
   const links =
@@ -141,14 +142,17 @@ export default function ProjectDetailsDialog({
             </div>
           )}
           {project.caseStudy && (
-            <dl className="project-case-study">
-              {Object.entries(project.caseStudy).map(([label, text]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
+            <MotionDetails>
+              <summary>Read the case study</summary>
+              <dl className="project-case-study">
+                {Object.entries(project.caseStudy).map(([label, text]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </MotionDetails>
           )}
           {project.linksUnavailableReason && (
             <p className="port-meta">{project.linksUnavailableReason}</p>

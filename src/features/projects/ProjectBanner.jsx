@@ -23,8 +23,8 @@ export default function ProjectBanner() {
         <p className="study-eyebrow">04 / Personal projects</p>
         <h2>Built after hours.</h2>
         <p>
-          Personal tools, experiments and systems
-          <br className="banner-break" /> I build outside work.
+          Android apps, a finance tracker
+          <br className="banner-break" /> and a Linux board build.
         </p>
       </div>
     </div>

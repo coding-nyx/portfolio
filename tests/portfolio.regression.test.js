@@ -57,8 +57,8 @@ test('curated projects merge Hermes clients and include Hands separately', async
     projects.map((p) => p.name),
     [
       'Hermes Companion',
-      'Tally',
       'Hands',
+      'Tally',
       'WorkTracker',
       'Ara → Agent OS',
       'RK3588 Linux Distribution',
@@ -66,6 +66,10 @@ test('curated projects merge Hermes clients and include Hands separately', async
   );
   const hands = projects.find(({ id }) => id === 'hands');
   const companion = projects.find(({ id }) => id === 'hermes-companion');
+  assert.deepEqual(
+    projects.filter((project) => project.featured).map((project) => project.id),
+    ['hermes-companion', 'hands'],
+  );
   assert.equal(hands.relatedProjectId, companion.id);
   assert.equal(companion.relatedProjectId, hands.id);
   assert.match(hands.caseStudy.evidence, /Galaxy S22/);
@@ -231,8 +235,10 @@ test('unapproved unavailable destinations are not published', () => {
 test('deprecated Ara links to Agent OS in development and labels the earlier preview', async () => {
   const { projects } = await importData();
   const ara = projects.find((p) => p.name === 'Ara → Agent OS');
-  assert.equal(ara.liveUrl, 'https://agent-agnes-ai.web.app/');
-  assert.equal(ara.linkLabel, 'Earlier Ara prototype');
+  assert.equal(ara.liveUrl, null);
+  assert.equal(ara.sourceLinks[0].url, 'https://github.com/coding-nyx/agent-os');
+  assert.match(ara.sourceLinks[1].label, /earlier.*deprecated/i);
+  assert.equal(ara.sourceLinks[1].url, 'https://agent-agnes-ai.web.app/');
   assert.match(ara.status, /in development/i);
   assert.equal(ara.developmentStatus, 'in-progress');
   assert.match(ara.description, /Ara is deprecated/);
@@ -319,7 +325,7 @@ test('the app and no-JS fallback use a single résumé PDF', async () => {
   assert.match(resume, /href=\{resumeUrl\}/);
   assert.match(resume, /src="\/resume-preview\.png"/);
   const builder = read('scripts/build-resume.py');
-  assert.ok(builder.includes('item["id"] == project_id'));
+  assert.doesNotMatch(builder, /section\("Personal Android projects"\)/);
   assert.ok(builder.includes('https://iamnyx.dev'));
   assert.doesNotMatch(builder, /canvas.drawString|canvas.drawRightString/);
 });
@@ -506,7 +512,7 @@ test('measured sheet performance and release work stay tied to their evidence', 
   );
   const release = zoho.projects.find((p) => p.id === 'release-and-quality');
   assert.match(release.desc, /App Store and TestFlight/);
-  assert.match(release.desc, /reviews code for the iOS teams/i);
+  assert.match(release.desc, /review code for iOS teams/i);
   assert.match(release.desc, /two interns/);
   assert.doesNotMatch(release.desc, /mentor/i);
 });
@@ -519,14 +525,14 @@ test('plain-language API and Hermes context stay in shared public facts', async 
     experienceData[0].projects.find((work) => work.id === 'production-app-revamp').desc,
   ]) {
     assert.doesNotMatch(copy, /middleware parsing|web-aligned/);
-    assert.match(copy, /translated their responses for the mobile app/);
   }
+  assert.match(
+    experienceData[0].projects.find((work) => work.id === 'production-app-revamp').desc,
+    /translated their responses for the mobile app/,
+  );
   const hermes = projects.find((project) => project.id === 'hermes-companion');
   assert.match(hermes.description, /Hermes, the self-hosted AI agent runtime/);
   assert.match(hermes.resumeSummary, /self-hosted AI agent runtime/);
-  assert.match(read('src/features/projects/ProjectsSection.jsx'), /PERSONAL PROJECTS/);
-  assert.match(
-    read('src/features/projects/ProjectBanner.jsx'),
-    /Personal tools, experiments and systems/,
-  );
+  assert.match(read('src/features/projects/ProjectsSection.jsx'), /Personal projects/);
+  assert.match(read('src/features/projects/ProjectBanner.jsx'), /Android apps, a finance tracker/);
 });

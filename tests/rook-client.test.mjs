@@ -225,7 +225,10 @@ test('project answers distinguish deprecated Ara from its public successor in de
   assert.match(ara, /Firestore/);
   assert.match(ara, /model context limits still apply/);
   assert.match(ara, /source remains private/);
-  assert.match(ara, /\[Earlier Ara prototype\]\(https:\/\/agent-agnes-ai\.web\.app\/\)/);
+  assert.match(
+    ara,
+    /\[Earlier Ara prototype \(deprecated\)\]\(https:\/\/agent-agnes-ai\.web\.app\/\)/,
+  );
   assert.match(ara, /hosted interface last reviewed displayed the Nexus name/);
   assert.match(ara, /Ara is deprecated/);
   assert.match(ara, /Agent OS.*in development/);
@@ -252,7 +255,7 @@ test('project answers distinguish deprecated Ara from its public successor in de
 test('iOS component questions return work evidence rather than a generic skill list', () => {
   const reply = generateFallbackResponse('Tell me about Raj’s iOS spreadsheet work');
   assert.ok(reply.includes(experienceData[0].description));
-  assert.match(reply, /requirements analysis/);
+  assert.match(reply, /requirements/);
   assert.match(reply, /UICollectionViewLayout/);
   assert.match(reply, /layout attributes/);
   assert.match(reply, /Xcode Instruments/);
@@ -282,7 +285,7 @@ test('iOS component questions return work evidence rather than a generic skill l
 test('component integration questions describe the MCP and anonymous adoption', () => {
   const reply = generateFallbackResponse('How is the component integration MCP used?');
   assert.match(reply, /APIs and documentation/);
-  assert.match(reply, /product team currently uses it/);
+  assert.match(reply, /product team uses it/);
   assert.doesNotMatch(reply, /\[ACTION:/);
 });
 
@@ -411,7 +414,7 @@ test('AI SDLC questions explain the workflow without naming internal examples', 
 
 test('production delivery questions include release and maintenance contributions', () => {
   const reply = generateFallbackResponse('What production releases and bug fixes did Raj work on?');
-  assert.match(reply, /feature additions, bug fixes and minor releases/);
+  assert.match(reply, /features, fixes and releases/);
   assert.match(reply, /major app revamp/);
   assert.doesNotMatch(reply, /\[ACTION:/);
   const revamp = generateFallbackResponse('What API migration and middleware revamp did Raj plan?');
@@ -423,7 +426,7 @@ test('production delivery questions include release and maintenance contribution
     revamp,
     /Contributed to revamp planning and led UI redesign and navigation improvements/,
   );
-  assert.match(revamp, /Early in the iOS role at Zoho/);
+  assert.match(revamp, /Contributed to iOS app features/);
 });
 
 test('live and saved answers have the same related links without navigating on an ordinary question', async () => {

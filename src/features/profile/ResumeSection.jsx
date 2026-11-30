@@ -14,17 +14,16 @@ export default function ResumeSection({ resumeUrl }) {
       </h2>
       <div className="resume-grid">
         <div className="resume-overview">
-          <p className="port-eyebrow">Mobile · Web · Product engineering</p>
+          <p className="port-eyebrow">{role.company} · Since May 2022</p>
           <h3>{role.role}</h3>
           <p>{profileData.resumeSummary}</p>
-          <p className="port-meta">{role.company} · Since May 2022</p>
         </div>
         <aside className="resume-download">
           <SpringAction as="a" className="resume-download-button" href={resumeUrl} download>
             <span aria-hidden="true">↓</span>
             <span>
               <b>Download resume</b>
-              <small>PDF · Updated November 2026</small>
+              <small>PDF · 1 page</small>
             </span>
           </SpringAction>
           <SpringAction

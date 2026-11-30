@@ -1,6 +1,15 @@
 // Authoritative public facts shared by the approved chapters and Rook.
 export const RESUME_URL = '/resume-modern.pdf';
 
+const coreFrameworks = [
+  ['core-animation', 'Core Animation'],
+  ['core-data', 'Core Data'],
+  ['core-graphics', 'Core Graphics'],
+  ['core-text', 'Core Text'],
+];
+const coreFrameworkScope = 'Zoho iOS apps and reusable components';
+const coreFrameworkNames = coreFrameworks.map(([, name]) => name);
+
 export const achievementsData = [
   {
     id: 'devils-circuit',
@@ -32,8 +41,7 @@ export const awardsData = [
     name: 'Smart India Hackathon',
     issuer: 'Participant',
     date: 'Aug 2020',
-    description:
-      'Participated in the Smart India Hackathon as part of a team, working on a prototype under a continuous sprint.',
+    description: 'Worked with a team to build a prototype during the Smart India Hackathon.',
   },
 ];
 
@@ -143,11 +151,12 @@ export const experienceData = [
     dates: 'May 2022 - Present',
     type: 'Full-time',
     description:
-      'Builds the reusable iOS components and platform libraries that Zoho’s product teams build on, from requirements analysis and feasibility through to helping teams integrate them. Before that, built features for Zoho’s iOS apps and led UI and navigation for a major app revamp.',
+      'I work on iOS apps, reusable components and platform libraries at Zoho. My work spans requirements, prototyping, implementation and integration support. I’ve also contributed to app features and led UI and navigation redesign for a major app revamp.',
+    frameworkExperience: `Used ${coreFrameworkNames.slice(0, -1).join(', ')} and ${coreFrameworkNames.at(-1)} in ${coreFrameworkScope}.`,
     uiWork: {
       title: 'UI layout and performance',
-      summary: 'Worked on application navigation, component layouts and scrolling performance.',
-      intro: 'Examples from product navigation and reusable component work.',
+      summary: 'Adaptive navigation, spreadsheet scrolling and Kanban layout.',
+      intro: 'Three layout problems from Zoho’s apps and reusable components.',
       examples: [
         {
           title: 'Adaptive product navigation',
@@ -162,7 +171,7 @@ export const experienceData = [
             'Modules could plug directly into the layout and declare actions such as Add, Filter and Search. The parent layout supplied the navigation items and callbacks, keeping modules from duplicating navigation setup.',
           reasoningLabel: 'Ownership',
           reasoning:
-            'Personally implemented the adaptive navigation layout and its componentization. Also contributed to overall revamp planning and led UI redesign and navigation improvements.',
+            'Implemented the shared navigation layout, contributed to revamp planning, and led the UI and navigation redesign.',
         },
         {
           title: 'Spreadsheet scrolling',
@@ -191,31 +200,33 @@ export const experienceData = [
     projects: [
       {
         id: 'reusable-product-ui',
-        name: 'Reusable Product UI',
-        desc: 'Developed reusable UI and data-visualization components, including Kanban boards, spreadsheets and navigation, used by multiple product teams. Teams integrate one in about a day, instead of an estimated one to two months building it themselves. Prototyped UIKit, SwiftUI and hybrid approaches using collection views, table views, List, lazy stacks and custom compositional layouts.',
+        name: 'Shared iOS components',
+        desc: 'Built reusable interface and data-visualization components used across Zoho product teams, and helped teams integrate them into their apps.',
         resumeSummary:
-          'Built reusable UI and data-visualization components (Kanban, spreadsheets, navigation) used by multiple product teams; integration takes about a day, under an hour with the MCP, versus an estimated 1-2 months in-house.',
+          'Built shared Kanban, spreadsheet and navigation components used by multiple product teams. Integrating a component takes about a day versus an estimated one to two months to build it from scratch.',
       },
       {
         id: 'platform-library-integration',
         name: 'iOS Platform Libraries and Feature Integration',
         desc: 'Building iOS libraries that make features like Contacts, Speech, Vision and Continuity easy for product teams to add, through one consistent interface instead of each team integrating the Apple frameworks itself. The feature pipelines behind them combine native capabilities, Zoho R&D libraries, custom models and external libraries or APIs, with bring-your-own-key support where applicable.',
+        displayDesc:
+          'Build shared libraries that give product teams a consistent way to integrate capabilities such as Contacts, Speech, Vision and Continuity.',
         resumeSummary:
-          'Building shared iOS libraries that make Contacts, Speech, Vision and Continuity easy for product teams to add.',
+          'Build shared iOS libraries so product teams can add Contacts, Speech, Vision and Continuity through a common API.',
       },
       {
         id: 'release-and-quality',
         name: 'Releases, code review and onboarding',
-        desc: 'Shipped iOS app releases through the App Store and TestFlight. Reviews code for the iOS teams and onboarded two interns.',
+        desc: 'Ship iOS releases through the App Store and TestFlight, review code for iOS teams and have onboarded two interns.',
         resumeSummary:
-          'Shipped iOS app releases through App Store and TestFlight; reviews iOS code and onboarded two interns.',
+          'Shipped iOS releases via the App Store and TestFlight. Review iOS code and onboarded two interns.',
       },
       {
         id: 'production-app-revamp',
         name: 'iOS App Revamp',
         desc: 'Contributed to revamp planning and led UI redesign and navigation improvements. Integrated updated web APIs and translated their responses for the mobile app. Also worked on feature additions, bug fixes, minor releases and minor backend API changes.',
         resumeSummary:
-          'Earlier: led the UI and navigation redesign for a major iOS app revamp, with an adaptive 3-panel layout for iPhone and iPad; integrated updated web APIs and made minor backend API changes.',
+          'Led the UI and navigation redesign for a major iOS app revamp. Built an adaptive three-panel layout for iPhone and iPad and integrated updated web APIs.',
       },
       {
         id: 'adaptive-navigation-layout',
@@ -227,7 +238,7 @@ export const experienceData = [
         name: 'Spreadsheet scrolling',
         desc: 'Used Xcode Instruments to investigate spreadsheet scrolling stutter and repeated layout-item creation, then cached layout attributes in UICollectionViewLayout to avoid repeated reindexing as columns increased. Measured the sheet at 1,000 × 200 cells on two physical iPads: median frame time held at 16.67 ms, the 60 fps budget, on both, while p99 frames measured 78 ms on the newer iPad and 607 ms on the older one during large column jumps.',
         resumeSummary:
-          'Traced spreadsheet stutter in Instruments to repeated layout-item creation; cached UICollectionViewLayout attributes. Measured a 200,000-cell sheet on two iPads at a 16.67 ms median frame time (p99: 78 ms newer iPad, 607 ms older).',
+          'Traced spreadsheet stutter in Instruments to repeated layout work and cached UICollectionViewLayout attributes. On a 200,000-cell sheet, both iPads measured a 16.67 ms median frame time; p99 during large column jumps was 78 ms on the newer iPad and 607 ms on the older one.',
       },
       {
         id: 'kanban-column-layout',
@@ -235,13 +246,16 @@ export const experienceData = [
         desc: 'Used cell and refresh-control backgrounds to handle Kanban columns with variable card counts and heights, avoiding separate measurement of the full column.',
       },
       {
+        id: 'component-integration-support',
         name: 'Component Integration Support',
         desc: 'Shared components with product teams and helped them integrate the components into their apps.',
       },
       {
         id: 'component-integration-mcp',
         name: 'Component Integration MCP',
-        desc: 'Developed an MCP exposing component APIs and documentation, cutting a component integration from about a day to under an hour. A product team currently uses it.',
+        desc: 'Built a Model Context Protocol (MCP) tool that gives developers access to component APIs and documentation. A product team uses it; in one integration, it reduced the time from about a day to under an hour.',
+        resumeSummary:
+          'Built an MCP tool for component APIs and docs; one integration took under an hour instead of about a day.',
       },
       {
         id: 'ai-sdlc-prototype',
@@ -280,15 +294,14 @@ export const experienceData = [
     dates: 'Sep 2021 - May 2022',
     type: 'Trainee',
     description:
-      'Worked with the mobile team on architectural patterns, bug fixes and minor feature enhancements. Trainee period, excluded from the full-time tenure figure above.',
+      'Worked with the mobile team on architecture, bug fixes and small feature updates.',
   },
   {
     company: 'Zoho',
     role: 'Intern',
     dates: 'Apr 2021 - Jun 2021',
     type: 'Internship',
-    description:
-      'Initial exposure to professional iOS development workflows and Swift programming.',
+    description: 'Learned Swift and the team’s iOS development workflow.',
   },
   {
     id: 'college-startup-work',
@@ -304,7 +317,7 @@ export const experienceData = [
     role: 'Intern',
     dates: 'Nov 2019 - Dec 2019',
     type: 'Internship',
-    description: 'Gained insights into enterprise software solutions and team collaboration.',
+    description: 'Internship with an enterprise software team.',
   },
 ];
 
@@ -321,7 +334,7 @@ export const profileData = {
   availability: {
     headline: 'Open to full-time roles and freelance projects',
     description:
-      'Full-time iOS and product engineering roles, plus freelance work and consulting on reusable iOS components, native feature integrations and developer tooling.',
+      'Full-time mobile development roles and freelance software development across mobile, web and developer tooling.',
   },
   name: 'Raj Kumar S',
   roleTitle: 'iOS Product Engineer',
@@ -329,24 +342,23 @@ export const profileData = {
     preferredName: 'Rajkumar',
     primaryStack: ['Swift', 'UIKit', 'SwiftUI', 'SPM'],
     paragraphs: [
-      'I’m an iOS engineer in Chennai. I care about the parts of an app people feel but rarely notice: a layout that adapts cleanly from iPhone to iPad, a spreadsheet that still scrolls smoothly at two hundred columns, a component another team can pick up in a day instead of rebuilding it.',
-      'These days most of my work is shared components and platform libraries that other teams build on. It’s a different kind of problem from shipping one app: you design for the developers using your code as much as for the person tapping the screen.',
-      'I love building for iOS, and I love full-stack web work just as much: designing the API, the database and the interface that sits on top of them. Most of my side projects start there, like a finance tracker for my own accounts and budgets. Some end up somewhere stranger, like an Android engine for AI agents or a Linux distribution for a board nobody supported. Away from the keyboard, I’m probably playing something retro or covered in mud at an obstacle course race.',
+      'I’m an iOS engineer in Chennai who enjoys building thoughtful, reliable software. I work across the full development process—from exploring a problem and shaping the design to implementation, performance and delivery.',
+      'At Zoho, I build reusable components and libraries for iOS apps and help teams integrate them. I also enjoy working across Android and the web, and exploring ideas through my own projects.',
+      'Outside work, I’ve built an Android client for self-hosted agents, a finance tracker for my own accounts, and a Linux image for a board I couldn’t find a reproducible build for. Away from the keyboard, I’m probably playing something retro or covered in mud at an obstacle course race.',
     ],
     personalLinkLabel: 'Race photos and other interests',
   },
   heroSummary:
     'I build iOS and Android apps, full-stack web apps and the reusable components other developers build on.',
   deliverySummary:
-    'Early in the iOS role at Zoho, contributed to feature additions, bug fixes and minor releases for Zoho’s iOS apps. For a major app revamp, integrated updated web APIs and translated their responses for the mobile app, contributed to revamp planning, and led UI redesign and navigation improvements.',
-  headline:
-    'iOS Product Engineer at Zoho | Reusable Components & Platform Libraries | Swift, UIKit & SwiftUI',
+    'Contributed to iOS app features, fixes and releases at Zoho. For a major app revamp, integrated updated web APIs, contributed to planning, and led UI redesign and navigation improvements.',
+  headline: 'Mobile and software engineer | iOS, Android and web development',
   location: 'Chennai, India',
   profileImage: '/profile.jpg',
   summary:
-    'iOS engineer at Zoho since May 2022, now building reusable UI and data-visualization components, platform libraries and component integration tooling for Zoho’s iOS app ecosystem. Earlier, integrated updated web APIs and translated their responses for the mobile app in a major app revamp, made minor backend API changes, contributed to planning, and led UI redesign and navigation improvements.',
+    'iOS engineer at Zoho since May 2022, working on apps, reusable UI components, platform libraries and developer tooling. Also builds Android and web software through personal and freelance projects.',
   resumeSummary:
-    'Works across iOS, Android and full-stack web. At Zoho, builds reusable UI components, platform libraries and MCP tooling that product teams integrate in a day instead of months, and previously led the UI and navigation redesign for a major iOS app revamp.',
+    'iOS engineer experienced in app development, reusable components, performance and production delivery.',
   socialLinks: {
     linkedin: 'https://www.linkedin.com/in/raj-kumar-s',
     email: 'hello@iamnyx.dev',
@@ -359,13 +371,13 @@ export const projects = [
     id: 'hermes-companion',
     name: 'Hermes Companion',
     cardSummary:
-      'Android and web clients for self-hosted AI agents, with pairing, chat, device control and notification forwarding.',
+      'Chat with self-hosted Hermes agents from Android or the web. The Android app handles pairing, device controls and notification forwarding.',
     featured: true,
     tags: ['Android', 'Kotlin', 'Jetpack Compose', 'Tailscale', 'TypeScript', 'Web'],
     description:
       'Android app and TypeScript web client for Hermes, the self-hosted AI agent runtime. Both clients connect to the same agent fleet for pairing, chat, device control and notification forwarding.',
     resumeSummary:
-      'Android (Kotlin/Jetpack Compose) and TypeScript web clients for Hermes, a self-hosted AI agent runtime, with pairing, chat, device control and notification forwarding.',
+      'Built a Kotlin and Jetpack Compose client for Hermes, a self-hosted AI agent runtime, with Tailscale pairing, chat, connection recovery and notification forwarding.',
     imageUrl: '/projects/hermes-companion-chat.webp',
     liveUrl: 'https://github.com/coding-nyx/hermes-companion-app/releases',
     repoUrl: 'https://github.com/coding-nyx/hermes-companion-app',
@@ -403,11 +415,43 @@ export const projects = [
     ],
   },
   {
+    id: 'hands',
+    name: 'Hands',
+    aliases: ['Hermes Hands'],
+    cardSummary:
+      'An Android service that lets authorized agents use the phone screen or, on supported devices, a separate virtual display.',
+    featured: true,
+    tags: ['Android', 'Kotlin', 'Accessibility', 'Shizuku', 'MCP'],
+    description:
+      'Hands lets authorized agents operate Android apps on my phone or, on supported devices, a separate virtual display. It provides an authenticated API and an optional MCP adapter.',
+    imageUrl: '/projects/hands-galaxy-s22.webp',
+    imageAlt: 'Hands on Galaxy S22 showing the available work screens and control engines',
+    imageCaption: 'Galaxy S22 demo · Hands control screen',
+    imageLayout: 'portrait',
+    resumeSummary:
+      'Built a Kotlin service with Android Accessibility for the phone screen and a Shizuku-backed virtual display on supported Android 14+ devices. Ran Android Settings on the virtual display on a Galaxy S22.',
+    status: 'Personal Android project',
+    scope: 'Standalone Android automation engine',
+    relatedProjectId: 'hermes-companion',
+    caseStudy: {
+      evidence:
+        'On a Galaxy S22, I launched Android Settings and captured it on the agent’s virtual display while the physical screen was asleep. The screenshot shows the Hands controls used to select a work screen and control engine.',
+      problem:
+        'I wanted to let agents operate Android apps on my own phone without tying device control to a single agent runtime or occupying the physical screen during every task.',
+      approach:
+        'Built an Android service with two control paths. The user enables Android Accessibility for phone-screen interaction without ADB or root. On supported devices, Shizuku can run apps on a separate virtual display. An authenticated API gives clients a common interface, with an optional MCP adapter.',
+      scope:
+        'I built the Android app and service, the control backends and the MCP adapter. A client can connect independently of Hermes Companion.',
+      limitations:
+        'The separate virtual display requires Shizuku and a compatible Android 14+ device. The Galaxy S22 demo covers Android Settings, and support varies by device and app.',
+    },
+  },
+  {
     id: 'tally',
     name: 'Tally',
     cardSummary:
-      'A personal finance tracker with multiple accounts, statement imports, budgets and MCP tools.',
-    featured: true,
+      'Track accounts and budgets, review imported statements and keep separate INR and USD ledgers.',
+    featured: false,
     tags: ['React', 'TypeScript', 'Local Storage', 'CSV / PDF', 'MCP'],
     description:
       'A personal finance tracker for multiple accounts, credit cards, loans and monthly budgets, with statement import and review, separate INR/USD ledgers and backup recovery. Includes MCP access for compatible AI clients through a stdio bridge and shared-ledger service.',
@@ -461,40 +505,9 @@ export const projects = [
     },
   },
   {
-    id: 'hands',
-    name: 'Hands',
-    aliases: ['Hermes Hands'],
-    cardSummary:
-      'Agent-agnostic Android control for the phone screen or a separate virtual display.',
-    featured: false,
-    tags: ['Android', 'Kotlin', 'Accessibility', 'Shizuku', 'MCP'],
-    description:
-      'I built Hands to let authorized agents control my Android phone through an authenticated HTTPS API or an optional MCP adapter. Android Accessibility handles the phone screen without ADB or root. On compatible Android 14+ devices, Shizuku adds a separate virtual display and can be started through wireless debugging, ADB or root.',
-    imageUrl: '/projects/hands-galaxy-s22.webp',
-    imageAlt: 'Hands on Galaxy S22 showing the available work screens and control engines',
-    imageCaption: 'Galaxy S22 demo · Hands control screen',
-    imageLayout: 'portrait',
-    status: 'Personal Android project',
-    scope: 'Standalone Android automation engine',
-    relatedProjectId: 'hermes-companion',
-    caseStudy: {
-      evidence:
-        'On a Galaxy S22, I launched Android Settings and captured it on the agent’s virtual display while the physical screen was asleep. The screenshot shows the Hands controls used to select a work screen and control engine.',
-      problem:
-        'I wanted to let agents operate Android apps on my own phone without tying device control to a single agent runtime or occupying the physical screen during every task.',
-      approach:
-        'Built an Android service with two control paths. The user enables Android Accessibility for phone-screen interaction. On supported devices, Shizuku can run apps on a separate virtual display. An authenticated API gives clients a common interface, with an optional MCP adapter.',
-      scope:
-        'I built the Android app and service, the control backends and the MCP adapter. A client can connect independently of Hermes Companion.',
-      limitations:
-        'The separate virtual display requires Shizuku and a compatible Android 14+ device. The Galaxy S22 demo covers Android Settings, and support varies by device and app.',
-    },
-  },
-  {
     id: 'worktracker',
     name: 'WorkTracker',
-    cardSummary:
-      'A shared Kanban workspace for coordinating AI agents, with live updates and REST/MCP access.',
+    cardSummary: 'A Kanban board for coordinating agent tasks through the web UI, REST API or MCP.',
     featured: false,
     tags: ['TypeScript', 'Firebase', 'Next.js', 'MCP', 'Kanban'],
     description:
@@ -511,7 +524,7 @@ export const projects = [
     name: 'Ara → Agent OS',
     aliases: ['Ara', 'Agent OS'],
     cardSummary:
-      'A local-first workspace for specialist AI agents and personal data, built on a pinned Hermes runtime. Successor to the earlier Ara prototype.',
+      'A workspace in development that keeps personal data separate from the agents that use it. It follows the earlier Ara prototype.',
     featured: false,
     tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'MCP'],
     description:
@@ -545,10 +558,12 @@ export const projects = [
       ],
     },
     imageUrl: null,
-    liveUrl: 'https://agent-agnes-ai.web.app/',
-    linkLabel: 'Earlier Ara prototype',
+    liveUrl: null,
     repoUrl: 'https://github.com/coding-nyx/agent-os',
-    sourceLinks: [{ label: 'Agent OS source', url: 'https://github.com/coding-nyx/agent-os' }],
+    sourceLinks: [
+      { label: 'Agent OS source', url: 'https://github.com/coding-nyx/agent-os' },
+      { label: 'Earlier Ara prototype (deprecated)', url: 'https://agent-agnes-ai.web.app/' },
+    ],
     status: 'In development · open source',
     developmentStatus: 'in-progress',
     scope: 'Personal open-source project',
@@ -572,7 +587,7 @@ export const projects = [
     name: 'RK3588 Linux Distribution',
     aliases: ['a0090-meta', 'a0090-meta (hub-11 OS)', 'hub-11 OS'],
     cardSummary:
-      'A reproducible Linux distribution for an RK3588 NVR demo board, with a custom device tree and boot image.',
+      'A bootable Linux build for an RK3588 board, with a custom device tree and documented steps to reproduce the image.',
     featured: false,
     tags: ['Linux Kernel', 'RK3588', 'Device Tree', 'C'],
     description:
@@ -599,6 +614,12 @@ export const projects = [
 
 export const skillsData = [
   {
+    id: 'concurrency',
+    name: 'Concurrency',
+    category: 'General',
+    evidence: 'Experience managing concurrency across iOS and web development.',
+  },
+  {
     id: 'swift',
     name: 'Swift',
     category: 'Mobile',
@@ -619,6 +640,13 @@ export const skillsData = [
     evidence:
       'Explored List, LazyVStack, LazyHStack and hybrid UIKit/SwiftUI approaches while prototyping native product components.',
   },
+  ...coreFrameworks.map(([id, name]) => ({
+    id,
+    name,
+    category: 'Mobile',
+    evidence: `Used ${name} in ${coreFrameworkScope}.`,
+    experience: 'zoho-ios',
+  })),
   {
     id: 'spm',
     name: 'SPM / packages',

@@ -50,12 +50,18 @@ export default function AchievementsSection() {
     })),
   ];
   const { current, older } = splitCertifications(certificationsData);
+  const featuredNames = [
+    'Model Context Protocol: Advanced topics',
+    'Play Store Listing Certificate',
+  ];
+  const featured = current.filter((item) => featuredNames.includes(item.name));
+  const otherCurrent = current.filter((item) => !featuredNames.includes(item.name));
   return (
     <div className="port-section achievements-c" data-design="Achievements C">
       <h2 id="h-achievements" tabIndex={-1}>
         Milestones
       </h2>
-      <p className="port-meta">Hackathon participation and continued learning.</p>
+      <p className="port-meta">Hackathons and courses.</p>
       <div className="achievement-featured">
         {milestones.map((item) => (
           <article className="achievement-card" key={item.title}>
@@ -72,10 +78,20 @@ export default function AchievementsSection() {
         <div className="current-certs">
           <h3>Certifications</h3>
           <div className="proof-grid">
-            {current.map((item) => (
+            {featured.map((item) => (
               <CertificationCard key={item.name} item={item} current />
             ))}
           </div>
+          {otherCurrent.length > 0 && (
+            <MotionDetails className="older-certs cert-archive">
+              <summary>More recent courses ({otherCurrent.length})</summary>
+              <div className="proof-grid">
+                {otherCurrent.map((item) => (
+                  <CertificationCard key={item.name} item={item} />
+                ))}
+              </div>
+            </MotionDetails>
+          )}
         </div>
       ) : null}
       {older.length > 0 ? (
