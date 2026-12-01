@@ -1,11 +1,4 @@
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk-variable.ttf') format('truetype');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Instrument Serif';
   src: url('/fonts/instrument-serif.ttf') format('truetype');
   font-weight: 400;
@@ -304,7 +297,7 @@ img {
   text-transform: uppercase;
   margin: 0 0 16px;
 }
-.after-hours .study-banner-copy h2 {
+.after-hours .study-banner-copy .study-banner-title {
   font-family: var(--study-font-display);
   font-weight: 400;
   font-size: var(--study-text-display);
@@ -472,7 +465,7 @@ img {
   .study-banner-copy {
     padding: 36px 22px;
   }
-  .after-hours .study-banner-copy h2 {
+  .after-hours .study-banner-copy .study-banner-title {
     font-size: var(--study-text-display);
     max-width: none;
     margin-bottom: 16px;

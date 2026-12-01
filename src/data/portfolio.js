@@ -165,7 +165,7 @@ export const experienceData = [
             'App-wide UI redesign and navigation improvements as part of a major iOS app revamp.',
           analysisLabel: 'Adaptive layout',
           analysis:
-            'Implemented a reusable three-panel split view for phone, landscape and iPad layouts. Switched between rail navigation and a tab bar based on available size and traitCollection.',
+            'Implemented a reusable three-panel split view for phone, landscape and iPad layouts. Switched between rail navigation and a tab bar based on available size and traitCollection, with VoiceOver and Dynamic Type accessibility.',
           changeLabel: 'Module integration',
           change:
             'Modules could plug directly into the layout and declare actions such as Add, Filter and Search. The parent layout supplied the navigation items and callbacks, keeping modules from duplicating navigation setup.',
@@ -201,32 +201,32 @@ export const experienceData = [
       {
         id: 'reusable-product-ui',
         name: 'Shared iOS components',
-        desc: 'Built reusable interface and data-visualization components used across Zoho product teams, and helped teams integrate them into their apps.',
+        desc: 'Built modular Kanban, spreadsheet and navigation components distributed via Swift Package Manager (SPM), XCFrameworks and CocoaPods across Zoho product teams, and helped teams integrate them into their apps.',
         resumeSummary:
-          'Built shared Kanban, spreadsheet and navigation components used by multiple product teams. Integrating a component takes about a day versus an estimated one to two months to build it from scratch.',
+          'Built modular Kanban, spreadsheet and navigation components distributed via Swift Package Manager (SPM), XCFrameworks and CocoaPods across multiple product teams. Integrating a component takes about a day versus an estimated one to two months to build it from scratch.',
       },
       {
         id: 'platform-library-integration',
         name: 'iOS Platform Libraries and Feature Integration',
-        desc: 'Building iOS libraries that make features like Contacts, Speech, Vision and Continuity easy for product teams to add, through one consistent interface instead of each team integrating the Apple frameworks itself. The feature pipelines behind them combine native capabilities, Zoho R&D libraries, custom models and external libraries or APIs, with bring-your-own-key support where applicable.',
+        desc: 'Building shared iOS SDKs and platform libraries that make features like Contacts, Speech, Vision and Continuity easy for product teams to add, through consistent, versioned APIs with Swift Concurrency (async/await, actors), Combine, GCD, Objective-C interop and Core Data / SwiftData persistence instead of each team integrating the Apple frameworks itself. The feature pipelines behind them combine native capabilities, Zoho R&D libraries, custom models and external libraries or APIs, with bring-your-own-key support where applicable.',
         displayDesc:
-          'Build shared libraries that give product teams a consistent way to integrate capabilities such as Contacts, Speech, Vision and Continuity.',
+          'Build shared iOS SDKs and platform libraries wrapping Contacts, Speech, Vision and Continuity with Swift Concurrency, Combine, GCD, Objective-C interop and Core Data / SwiftData behind versioned APIs.',
         resumeSummary:
-          'Build shared iOS libraries so product teams can add Contacts, Speech, Vision and Continuity through a common API.',
+          'Build shared iOS SDKs and platform libraries wrapping Apple frameworks (Contacts, Speech, Vision, Continuity) with Swift Concurrency (async/await, actors), Combine, GCD, Objective-C interop and Core Data / SwiftData persistence behind consistent, versioned APIs.',
       },
       {
         id: 'release-and-quality',
         name: 'Releases, code review and onboarding',
-        desc: 'Ship iOS releases through the App Store and TestFlight, review code for iOS teams and have onboarded two interns.',
+        desc: 'Ship iOS releases through the App Store and TestFlight backed by Git, GitHub Actions, Fastlane and Xcode Cloud CI/CD, maintain XCTest and XCUITest coverage, monitor stability with Crashlytics, review code for iOS teams and have onboarded two interns.',
         resumeSummary:
-          'Shipped iOS releases via the App Store and TestFlight. Review iOS code and onboarded two interns.',
+          'Shipped App Store and TestFlight releases backed by Git, GitHub Actions, Fastlane and Xcode Cloud CI/CD; maintained XCTest/XCUITest coverage, monitored Crashlytics stability, reviewed iOS code and onboarded two interns.',
       },
       {
         id: 'production-app-revamp',
         name: 'iOS App Revamp',
-        desc: 'Contributed to revamp planning and led UI redesign and navigation improvements. Integrated updated web APIs and translated their responses for the mobile app. Also worked on feature additions, bug fixes, minor releases and minor backend API changes.',
+        desc: 'Contributed to revamp planning and led UI redesign and navigation improvements using MVVM and Clean Architecture with hybrid UIKit and SwiftUI, VoiceOver and Dynamic Type accessibility. Integrated updated web APIs and translated their responses for the mobile app, covering REST and GraphQL over URLSession with Keychain and OAuth/JWT. Also worked on feature additions, bug fixes, minor releases and minor backend API changes.',
         resumeSummary:
-          'Led the UI and navigation redesign for a major iOS app revamp. Built an adaptive three-panel layout for iPhone and iPad and integrated updated web APIs.',
+          'Led UI and navigation redesign for a major iOS app revamp using MVVM/Clean Architecture and hybrid UIKit/SwiftUI; built an adaptive three-panel iPhone/iPad split layout with VoiceOver/Dynamic Type accessibility and integrated updated REST/GraphQL APIs via URLSession, Keychain and OAuth/JWT.',
       },
       {
         id: 'adaptive-navigation-layout',
@@ -238,7 +238,7 @@ export const experienceData = [
         name: 'Spreadsheet scrolling',
         desc: 'Used Xcode Instruments to investigate spreadsheet scrolling stutter and repeated layout-item creation, then cached layout attributes in UICollectionViewLayout to avoid repeated reindexing as columns increased. Measured the sheet at 1,000 × 200 cells on two physical iPads: median frame time held at 16.67 ms, the 60 fps budget, on both, while p99 frames measured 78 ms on the newer iPad and 607 ms on the older one during large column jumps.',
         resumeSummary:
-          'Traced spreadsheet stutter in Instruments to repeated layout work and cached UICollectionViewLayout attributes. On a 200,000-cell sheet, both iPads measured a 16.67 ms median frame time; p99 during large column jumps was 78 ms on the newer iPad and 607 ms on the older one.',
+          'Profiled spreadsheet scrolling in Xcode Instruments (Time Profiler, Allocations, Leaks) and cached UICollectionViewLayout attributes; measured a 200,000-cell (1,000 × 200) sheet on two physical iPads at a 16.67 ms median frame time (60 fps budget), with p99 column jumps at 78 ms (newer) and 607 ms (older), alongside ARC/Crashlytics diagnostics.',
       },
       {
         id: 'kanban-column-layout',
@@ -255,7 +255,7 @@ export const experienceData = [
         name: 'Component Integration MCP',
         desc: 'Built a Model Context Protocol (MCP) tool that gives developers access to component APIs and documentation. A product team uses it; in one integration, it reduced the time from about a day to under an hour.',
         resumeSummary:
-          'Built an MCP tool for component APIs and docs; one integration took under an hour instead of about a day.',
+          'Built a Model Context Protocol (MCP) server exposing component APIs and docs (cutting one integration from about a day to under an hour) and prototyped a spec-driven AI SDLC generating iOS/Android plans, accessibility identifiers and UI automation tests.',
       },
       {
         id: 'ai-sdlc-prototype',
@@ -310,7 +310,7 @@ export const experienceData = [
     dates: '',
     timeline: false,
     description:
-      'Built Android applications and React web apps for startups through freelance projects.',
+      'Built Android (Kotlin) applications and React / React Native apps for startups through freelance projects.',
   },
   {
     id: 'servion-internship',
@@ -338,28 +338,28 @@ export const profileData = {
       'Full-time mobile development roles and freelance software development across mobile, web and developer tooling.',
   },
   name: 'Raj Kumar S',
-  roleTitle: 'iOS Product Engineer',
+  roleTitle: 'iOS & Mobile Platform Engineer',
   bio: {
     preferredName: 'Rajkumar',
-    primaryStack: ['Swift', 'UIKit', 'SwiftUI', 'SPM'],
+    primaryStack: ['Swift', 'UIKit', 'SwiftUI', 'SPM / XCFrameworks', 'Kotlin'],
     paragraphs: [
-      'I’m an iOS engineer in Chennai who enjoys building thoughtful, reliable software. I work across the full development process—from exploring a problem and shaping the design to implementation, performance and delivery.',
+      'I’m an iOS engineer in Chennai who enjoys building thoughtful, reliable software. I work across the full development process—from exploring a problem and shaping the design to modular SDK architecture, performance profiling, CI/CD automation and App Store delivery.',
       'I like the work that makes apps easier to use and easier to build on. That might mean rethinking how navigation works on a tablet, figuring out why a screen stutters, or turning a UI pattern into a component other developers can reuse.',
       'Outside work, I’ve built an Android client for self-hosted agents, a finance tracker for my own accounts, and a Linux image for a board I couldn’t find a reproducible build for. Away from the keyboard, I’m probably playing something retro or covered in mud at an obstacle course race.',
     ],
     personalLinkLabel: 'Race photos and other interests',
   },
   heroSummary:
-    'I build iOS and Android apps, full-stack web apps and the reusable components other developers build on.',
+    'I build native iOS apps, modular Swift SDKs (SPM & XCFrameworks), Android apps in Kotlin/Compose, and the UI systems other product teams build on.',
   deliverySummary:
     'Contributed to iOS app features, fixes and releases at Zoho. For a major app revamp, integrated updated web APIs, contributed to planning, and led UI redesign and navigation improvements.',
-  headline: 'Mobile and software engineer | iOS, Android and web development',
+  headline: 'iOS & Mobile Platform Engineer | Swift, UIKit, SwiftUI, SPM, Kotlin & Android',
   location: 'Chennai, India',
   profileImage: '/profile.jpg',
   summary:
-    'iOS engineer at Zoho since May 2022, working on apps, reusable UI components, platform libraries and developer tooling. Also builds Android and web software through personal and freelance projects.',
+    'iOS and mobile platform engineer at Zoho since May 2022, working on native apps, modular UI components, shared SDKs, CI/CD delivery and developer tooling. Also builds Kotlin/Jetpack Compose Android and web software through personal and freelance projects.',
   resumeSummary:
-    'iOS engineer experienced in app development, reusable components, performance and production delivery.',
+    'iOS and mobile platform engineer building native Swift, UIKit, and SwiftUI apps, modular SDKs (SPM, XCFrameworks) with MVVM and Clean Architecture, Instruments-profiled UI performance, CI/CD App Store delivery, and Kotlin/Jetpack Compose Android software.',
   socialLinks: {
     linkedin: 'https://www.linkedin.com/in/raj-kumar-s',
     email: 'hello@iamnyx.dev',
@@ -378,7 +378,7 @@ export const projects = [
     description:
       'Android app and TypeScript web client for Hermes, the self-hosted AI agent runtime. Both clients connect to the same agent fleet for pairing, chat, device control and notification forwarding.',
     resumeSummary:
-      'Built a Kotlin and Jetpack Compose client for Hermes, a self-hosted AI agent runtime, with Tailscale pairing, chat, connection recovery and notification forwarding.',
+      'Kotlin & Jetpack Compose Android app (Coroutines, Flow, Room, Retrofit/OkHttp, Hilt) and TypeScript web client for Hermes, a self-hosted AI agent runtime, with Tailscale pairing, connection recovery and notification forwarding.',
     imageUrl: '/projects/hermes-companion-chat.webp',
     liveUrl: 'https://github.com/coding-nyx/hermes-companion-app/releases',
     repoUrl: 'https://github.com/coding-nyx/hermes-companion-app',
@@ -430,7 +430,7 @@ export const projects = [
     imageCaption: 'Galaxy S22 demo · Hands control screen',
     imageLayout: 'portrait',
     resumeSummary:
-      'Built a Kotlin service with Android Accessibility for the phone screen and a Shizuku-backed virtual display on supported Android 14+ devices. Ran Android Settings on the virtual display on a Galaxy S22.',
+      'Standalone Kotlin Android Accessibility service and Shizuku virtual-display control engine (Android 14+, Galaxy S22 demo) exposing an authenticated REST API and optional MCP adapter.',
     status: 'Personal Android project',
     scope: 'Standalone Android automation engine',
     relatedProjectId: 'hermes-companion',
@@ -614,6 +614,11 @@ export const projects = [
 ];
 
 export const mobileTestingSkills = [
+  {
+    id: 'xctest',
+    name: 'XCTest',
+    evidence: 'iOS unit and integration testing across Zoho components and apps.',
+  },
   { id: 'xcuitest', name: 'XCUITest', evidence: 'iOS UI test automation.' },
   { id: 'unit-testing', name: 'Unit testing', evidence: 'Testing individual units of code.' },
   { id: 'uiautomator', name: 'UI Automator', evidence: 'Android UI test automation.' },
@@ -626,7 +631,32 @@ export const skillsData = [
     id: 'concurrency',
     name: 'Concurrency',
     category: 'General',
-    evidence: 'Experience managing concurrency across iOS and web development.',
+    evidence:
+      'Experience managing concurrency across iOS (async/await, actors, GCD) and Kotlin (Coroutines, Flow) as well as web development.',
+  },
+  {
+    id: 'instruments',
+    name: 'Xcode Instruments',
+    category: 'Diagnostics',
+    evidence:
+      'Profiled Time Profiler, Allocations and Leaks on a 200,000-cell spreadsheet, holding a 16.67 ms median frame time on physical iPads.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'cicd',
+    name: 'GitHub Actions, Fastlane & Xcode Cloud',
+    category: 'CI/CD',
+    evidence:
+      'Automated build validation, TestFlight beta tracks and App Store Connect release pipelines alongside Git workflows.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'crashlytics',
+    name: 'Crashlytics & ARC diagnostics',
+    category: 'Diagnostics',
+    evidence:
+      'Monitored production crashes, diagnosed retain cycles and shipped stability fixes in minor releases.',
+    experience: 'zoho-ios',
   },
   {
     id: 'swift',
@@ -649,6 +679,46 @@ export const skillsData = [
     evidence:
       'Explored List, LazyVStack, LazyHStack and hybrid UIKit/SwiftUI approaches while prototyping native product components.',
   },
+  {
+    id: 'swift-concurrency',
+    name: 'Swift Concurrency',
+    category: 'Mobile',
+    evidence:
+      'Used async/await, Task groups and actors for thread-safe SDK pipelines and asynchronous UI updates.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'combine-gcd',
+    name: 'Combine & GCD',
+    category: 'Mobile',
+    evidence:
+      'Reactive state binding with Combine alongside Grand Central Dispatch queues for off-main-thread work.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'objc-interop',
+    name: 'Objective-C interop',
+    category: 'Mobile',
+    evidence:
+      'Maintained interoperability bridges between Objective-C modules and modern Swift packages and frameworks.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'swiftdata',
+    name: 'SwiftData',
+    category: 'Mobile',
+    evidence:
+      'Implemented modern local persistence, schema modeling and offline caching alongside Core Data.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'apple-frameworks',
+    name: 'Contacts, Speech, Vision & Continuity',
+    category: 'Mobile',
+    evidence:
+      'Wrapped system capabilities into unified Zoho platform libraries with consistent developer APIs.',
+    experience: 'zoho-ios',
+  },
   ...coreFrameworks.map(([id, name]) => ({
     id,
     name,
@@ -657,34 +727,83 @@ export const skillsData = [
     experience: 'zoho-ios',
   })),
   {
-    id: 'spm',
-    name: 'SPM / packages',
-    category: 'Mobile',
-  },
-  {
     id: 'kotlin',
     name: 'Kotlin',
     category: 'Mobile',
+    evidence:
+      'Built Hermes Companion and Hands Android apps using Coroutines, Flow, Room, Retrofit/OkHttp, Hilt and Gradle.',
   },
   {
     id: 'android-compose',
     name: 'Android / Compose',
     category: 'Mobile',
+    evidence:
+      'Built Jetpack Compose UIs, Android Accessibility services and Shizuku virtual-display workflows.',
+  },
+  {
+    id: 'react-native',
+    name: 'React Native',
+    category: 'Mobile',
+    evidence:
+      'Built earlier cross-platform mobile prototype work (Ara prototype) and startup mobile interfaces.',
+  },
+  {
+    id: 'mvvm-clean',
+    name: 'MVVM & Clean Architecture',
+    category: 'Architecture',
+    evidence:
+      'Structured major app revamp and reusable modules with clear separation of domain, data and UI state.',
+    experience: 'zoho-ios',
+  },
+  {
+    id: 'spm',
+    name: 'SPM & XCFrameworks',
+    category: 'Architecture',
+    evidence:
+      'Packaged and versioned shared UI components and internal SDKs via Swift Package Manager, XCFrameworks and CocoaPods.',
+  },
+  {
+    id: 'rest-graphql',
+    name: 'REST, GraphQL & URLSession',
+    category: 'Architecture',
+    evidence:
+      'Integrated updated web APIs, response translation layers and typed networking clients across iOS, Android and web.',
+  },
+  {
+    id: 'security-storage',
+    name: 'Keychain, OAuth/JWT & SQLite',
+    category: 'Architecture',
+    evidence:
+      'Handled secure token storage, authenticated API flows and structured local storage across mobile clients.',
+  },
+  {
+    id: 'accessibility',
+    name: 'Accessibility (VoiceOver, Dynamic Type)',
+    category: 'Architecture',
+    evidence:
+      'Built accessible adaptive navigation, Dynamic Type scaling and automated UI accessibility identifiers.',
+    experience: 'zoho-ios',
   },
   {
     id: 'typescript',
     name: 'TypeScript',
     category: 'Language',
+    evidence:
+      'Built Tally, WorkTracker, Hermes Companion web client and Agent OS dashboard in TypeScript.',
   },
   {
     id: 'react-next',
     name: 'React / Next.js',
     category: 'Frontend',
+    evidence:
+      'Built personal web applications including Tally, WorkTracker and the Agent OS dashboard.',
   },
   {
     id: 'firebase',
     name: 'Firebase',
     category: 'Backend',
+    evidence:
+      'Used Firebase for WorkTracker real-time boards and Footfall Spark analytics integration.',
   },
   {
     id: 'catalyst',
@@ -704,5 +823,7 @@ export const skillsData = [
     id: 'linux',
     name: 'Linux',
     category: 'OS',
+    evidence:
+      'Built a reproducible mainline Linux 6.18 FIT image and custom device tree for an RK3588 NVR board.',
   },
 ];

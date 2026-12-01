@@ -1,0 +1,25 @@
+.skip-link {
+  position: absolute;
+  top: -1000px;
+  left: -1000px;
+  background: var(--neon-pink);
+  color: #fff;
+  padding: 8px;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid #fff;
+}
+
+.skip-link:focus {
+  top: 20px;
+  left: 20px;
+  outline: none;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='modern'] .skip-link,
+[data-theme='professional'] .skip-link {
+  background: var(--neon-cyan);
+  color: var(--on-accent);
+}

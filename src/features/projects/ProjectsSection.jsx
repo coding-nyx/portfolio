@@ -4,6 +4,7 @@ import { projects } from '../../data/portfolio.js';
 import ProjectCarousel from './ProjectCarousel.jsx';
 import ProjectGrid from './ProjectGrid.jsx';
 import SpringAction from '../../shared/ui/SpringAction.jsx';
+import NextChapter from '../../shared/ui/NextChapter.jsx';
 import ProjectDetailsDialog from './ProjectDetailsDialog.jsx';
 import { useSiteMotion } from '../../shared/motion/useSiteMotion.js';
 import { trackFootfallEvent } from '../../services/footfallAnalytics.js';
@@ -185,13 +186,11 @@ export default function ProjectsSection() {
         onClose={() => {
           setDetail(null);
           const opener = openRef.current;
-          if (opener?.isConnected && opener.checkVisibility())
+          if (opener?.isConnected && (opener.checkVisibility?.() ?? true))
             opener.focus({ preventScroll: true });
         }}
       />
-      <SpringAction as="a" className="chapter-next" href="#skills">
-        Next: <b>Skills</b> <FiArrowDown aria-hidden="true" />
-      </SpringAction>
+      <NextChapter id="skills">Skills</NextChapter>
     </div>
   );
 }

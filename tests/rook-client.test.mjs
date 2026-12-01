@@ -583,11 +583,22 @@ test('Rook shares the Servion and testing updates with online and fallback visit
     generateFallbackResponse('What did Raj do at Servion?'),
     /Web development with an enterprise software team/,
   );
-  const testing = ['XCUITest', 'Unit testing', 'UI Automator', 'Appium'];
+  const testing = ['XCTest', 'XCUITest', 'Unit testing', 'UI Automator', 'Appium'];
   assert.deepEqual(
     facts.skills.filter((skill) => skill.category === 'Testing').map(({ name }) => name),
     testing,
   );
   for (const name of testing)
     assert.ok(generateFallbackResponse('Does Raj know Appium?').includes(name));
+});
+
+test('RookMessage opens external and root-relative Markdown links in a new tab', async () => {
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync(
+    new URL('../src/features/rook/RookMessage.jsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(source, /<ReactMarkdown\s+components=\{markdownComponents\}>/);
+  assert.match(source, /\^\(\?:https\?:\\\/\\\/\|\\\/\)\/i\.test\(href\)/);
+  assert.match(source, /target:\s*'_blank',\s*rel:\s*'noreferrer'/);
 });

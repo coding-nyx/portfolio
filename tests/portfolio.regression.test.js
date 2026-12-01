@@ -207,8 +207,13 @@ test('freelance startup work stays undated while confirmed employment keeps vali
 
   for (const role of experienceData.filter((item) => item !== freelanceWork)) {
     const range = careerRange(role);
-    assert.ok(Number.isFinite(Number.parseFloat(range.left)), `${role.role}: invalid start`);
-    assert.ok(Number.isFinite(Number.parseFloat(range.width)), `${role.role}: invalid duration`);
+    const left = Number.parseFloat(range.left);
+    const width = Number.parseFloat(range.width);
+    assert.ok(Number.isFinite(left) && left >= 0 && left <= 100, `${role.role}: invalid start`);
+    assert.ok(
+      Number.isFinite(width) && width >= 2 && left + width <= 100.01,
+      `${role.role}: invalid duration`,
+    );
   }
 });
 

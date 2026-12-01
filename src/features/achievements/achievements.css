@@ -64,7 +64,8 @@
   border-radius: 12px;
   padding: 16px;
 }
-.proof-card h3 {
+.proof-card h3,
+.proof-card h4 {
   font-size: 15px;
   overflow-wrap: anywhere;
 }

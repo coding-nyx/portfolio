@@ -120,7 +120,7 @@ GA4 derives approximate country/city on Google's side. The independent Footfall 
 
 ## Styling
 
-Shared section/dialog primitives load before feature styles. Feature-specific rules live beside the feature; app layout/navigation and shared motion effects have their own styles. The existing global styled-components theme is retained. A complete token migration and CSS-class rename are separate work, not claimed as completed here.
+Shared section/dialog primitives load before feature styles. Feature-specific rules live beside the feature; app layout/navigation and shared motion effects have their own styles. The existing global CSS theme is retained. A complete token migration and CSS-class rename are separate work, not claimed as completed here.
 
 ## Validation and delivery
 
@@ -181,6 +181,6 @@ Footfall's separate pure reporting model aggregates these events and supplies ow
 
 ## After Hours integration validation (2026-11-10)
 
-The selected After Hours design is integrated into the production feature tree with Ember field and Carousel as the default at desktop and mobile widths. The Settings hero source is unchanged. The main certification update at002bc97 is retained; Bio and undated freelance wording follow the user's reviewed copy. Contact delivery, Rook HTTP/fallback paths, analytics vocabulary and the footer opt-out retain their production owners.
+The selected After Hours design is integrated into the production feature tree with Ember field and Grid as the default at desktop and mobile widths. The Settings hero source is unchanged. The main certification update at002bc97 is retained; Bio and undated freelance wording follow the user's reviewed copy. Contact delivery, Rook HTTP/fallback paths, analytics vocabulary and the footer opt-out retain their production owners.
 
 Local validation passed lint/formatting,40 portfolio regressions,29 Rook tests,21 analytics tests, the public-content/startup audits and Firebase Functions packaging. Startup JavaScript including motion is approximately436.5kB minified/142.4kB gzip, within the450/150kB limits. The existing deferred Three.js warning remains. Browser review of the built app covered all chapters at desktop width,320px reflow, Carousel/Featured selection and detail-focus return, mobile navigation and career keyboard selection, certification archive, recipient/copy behavior, Rook's local navigation handoff, and the retained analytics opt-out. No contact message was sent; live provider availability, physical touch hardware, screen-reader speech and measured device performance are not implied by these checks.

@@ -33,7 +33,7 @@ body {
   min-height: 100vh;
 }
 
-/* Base control reset — visible keyboard rings live in GlobalStyle (:focus-visible) */
+/* Base control reset — visible keyboard rings live in global.css (:focus-visible) */
 button,
 [role='button'],
 input[type='button'],

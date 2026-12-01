@@ -148,7 +148,8 @@
   background: none;
 }
 
-.after-hours .cert-archive .proof-card h3 {
+.after-hours .cert-archive .proof-card h3,
+.after-hours .cert-archive .proof-card h4 {
   font-family: var(--study-font-body, 'Space Grotesk', sans-serif);
   font-size: var(--study-text-body, 16px);
   font-weight: 600;

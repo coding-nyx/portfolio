@@ -40,7 +40,7 @@ export default function SiteNavigation({ onAsk, askOpen, resumeUrl }) {
         ? '.study-centered-pill [data-picker]'
         : '.study-open-header [data-picker]';
       const next = navigation.current?.querySelector(selector);
-      if (next?.checkVisibility()) next.focus({ preventScroll: true });
+      if (next && (next.checkVisibility?.() ?? true)) next.focus({ preventScroll: true });
     }
   }, [compact, setSheetOpen]);
 

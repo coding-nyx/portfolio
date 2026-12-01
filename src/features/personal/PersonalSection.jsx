@@ -2,7 +2,7 @@ import { achievementsData, interestsData } from '../../data/portfolio.js';
 import './personal.css';
 import './photoJournal.css';
 import FinishCelebration from './FinishCelebration.jsx';
-import SpringAction from '../../shared/ui/SpringAction.jsx';
+import NextChapter from '../../shared/ui/NextChapter.jsx';
 
 export default function PersonalSection() {
   const races = [...achievementsData].filter((item) => item.category === 'Personal').reverse();
@@ -55,9 +55,7 @@ export default function PersonalSection() {
           ))}
         </ul>
       </div>
-      <SpringAction as="a" className="chapter-next" href="#contact" data-sec="contact">
-        Next: <b>Contact ↓</b>
-      </SpringAction>
+      <NextChapter id="contact">Contact</NextChapter>
     </div>
   );
 }

@@ -81,6 +81,9 @@ export default function ProjectDetailsDialog({
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
+      }}
     >
       <div className="portfolio-dialog-toolbar">
         <span>Project details</span>
@@ -110,8 +113,8 @@ export default function ProjectDetailsDialog({
                 src={project.imageUrl}
                 alt={project.imageAlt || `${project.name} screenshot`}
                 data-image-layout={project.imageLayout}
-                width="640"
-                height="400"
+                width={project.imageLayout === 'portrait' ? '1080' : '640'}
+                height={project.imageLayout === 'portrait' ? '2340' : '400'}
               />
               <span>
                 {project.imageCaption ? `${project.imageCaption} · ` : ''}Open full screenshot ↗

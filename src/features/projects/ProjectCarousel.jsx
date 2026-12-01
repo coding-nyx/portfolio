@@ -20,8 +20,8 @@ function ProjectVisual({ project }) {
           src={project.imageUrl}
           alt={project.imageAlt || `${project.name} screenshot`}
           data-image-layout={project.imageLayout}
-          width="640"
-          height="400"
+          width={project.imageLayout === 'portrait' ? '1080' : '640'}
+          height={project.imageLayout === 'portrait' ? '2340' : '400'}
           loading="lazy"
         />
         {project.imageCaption && <span>{project.imageCaption}</span>}

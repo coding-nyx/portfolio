@@ -1,6 +1,17 @@
 import ReactMarkdown from 'react-markdown';
 import { CHAPTERS } from '../../data/chapters.js';
 
+const markdownComponents = {
+  a({ href, children, ...props }) {
+    const openInNewTab = typeof href === 'string' && /^(?:https?:\/\/|\/)/i.test(href);
+    return (
+      <a {...props} href={href} {...(openInNewTab ? { target: '_blank', rel: 'noreferrer' } : {})}>
+        {children}
+      </a>
+    );
+  },
+};
+
 export default function RookMessage({ message, onNavigate, onOpenResume }) {
   const evidence = message.evidence?.filter(
     (link) => !link.href || !message.content.includes(link.href),
@@ -27,7 +38,7 @@ export default function RookMessage({ message, onNavigate, onOpenResume }) {
               Live answer unavailable. Showing saved portfolio information.
             </p>
           )}
-          <ReactMarkdown>{message.content}</ReactMarkdown>
+          <ReactMarkdown components={markdownComponents}>{message.content}</ReactMarkdown>
           {evidence?.length > 0 && (
             <div className="rook-evidence" role="group" aria-label="Related portfolio links">
               <span>Related portfolio</span>

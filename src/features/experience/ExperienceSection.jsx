@@ -30,6 +30,10 @@ export default function ExperienceSection() {
     'ai-sdlc-prototype',
     'release-and-quality',
   ];
+  const rank = (id) => {
+    const idx = priorities.indexOf(id);
+    return idx === -1 ? priorities.length : idx;
+  };
   return (
     <div className="port-section experience-d" data-design="Experience D">
       <h2 id="h-experience" tabIndex={-1}>
@@ -133,7 +137,7 @@ export default function ExperienceSection() {
                 .filter(
                   (item) => !notes.includes(item) && item.id !== 'component-integration-support',
                 )
-                .sort((a, b) => priorities.indexOf(a.id) - priorities.indexOf(b.id))
+                .sort((a, b) => rank(a.id) - rank(b.id))
                 .map((item) => (
                   <li key={item.name}>
                     <b>{item.name}</b>
@@ -174,6 +178,9 @@ export default function ExperienceSection() {
           aria-labelledby="ui-work-title"
           aria-describedby="ui-work-intro"
           onClose={() => uiOpener.current?.focus({ preventScroll: true })}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) uiDialog.current?.close();
+          }}
         >
           <div className="portfolio-dialog-toolbar">
             <span>Component work</span>

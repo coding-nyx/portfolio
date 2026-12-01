@@ -1,39 +1,4 @@
 /* Supporting chapters share the After Hours palette and editorial rhythm. */
-.after-hours .study-bio-grid {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: clamp(32px, 6vw, 88px);
-}
-
-.after-hours .study-portrait {
-  margin: 4px 0 0;
-  min-width: 0;
-}
-
-.after-hours .study-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 3px;
-  filter: saturate(0.82);
-}
-
-.after-hours .study-portrait figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-top: 20px;
-  font-size: var(--study-text-body);
-}
-
-.after-hours .study-portrait figcaption span {
-  color: var(--study-muted);
-  font-size: var(--study-text-small);
-}
-
 .after-hours .study-bio-copy {
   display: flex;
   flex-direction: column;
@@ -49,37 +14,6 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
-}
-
-.after-hours .study-bio-summary {
-  max-width: 61ch;
-  color: #d4d4d8;
-  font-size: var(--study-text-body);
-  line-height: var(--study-leading-body);
-}
-
-.after-hours .study-bio-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 32px;
-  width: 100%;
-}
-
-.after-hours .study-bio-facts > div {
-  padding: 18px 0;
-  border-top: 1px solid var(--study-border);
-}
-
-.after-hours .study-bio-facts dt {
-  color: var(--study-muted);
-  font-size: var(--study-text-caption);
-  margin-bottom: 8px;
-}
-
-.after-hours .study-bio-facts dd {
-  font-size: var(--study-text-small);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
 }
 
 .after-hours .study-bio-personal {
@@ -227,7 +161,7 @@
 }
 
 .after-hours .skill-groups {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
   margin-top: 12px;
 }
@@ -358,7 +292,7 @@
   border-radius: 0;
 }
 
-.after-hours .proof-card h3 {
+.after-hours .proof-card:not(.proof-card--current) :is(h3, h4) {
   font-size: var(--study-text-body);
   line-height: 1.6;
   font-weight: 500;
@@ -604,27 +538,6 @@
 }
 
 @media (max-width: 700px) {
-  .after-hours .study-bio-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .after-hours .study-portrait {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 20px;
-    align-items: center;
-  }
-
-  .after-hours .study-portrait img {
-    aspect-ratio: 1;
-  }
-
-  .after-hours .study-portrait figcaption {
-    padding: 0;
-    font-size: var(--study-text-body);
-  }
-
   .after-hours .study-bio-copy {
     gap: 24px;
   }
@@ -632,14 +545,6 @@
   .after-hours .study-bio-copy h2 {
     font-size: var(--study-text-section);
     max-width: 17ch;
-  }
-
-  .after-hours .study-bio-facts {
-    column-gap: 20px;
-  }
-
-  .after-hours .study-bio-facts dd {
-    font-size: var(--study-text-small);
   }
 
   .after-hours .study-bio-personal {
@@ -738,15 +643,6 @@
 }
 
 @media (max-width: 360px) {
-  .after-hours .study-portrait {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .after-hours .study-bio-facts {
-    grid-template-columns: 1fr;
-  }
-
   .after-hours .career-label small {
     font-size: var(--study-text-caption);
   }

@@ -1,7 +1,7 @@
+import '../shared/theme/global.css';
 import '../shared/ui/sections.css';
 import '../shared/ui/dialog.css';
 import { useEffect, useRef, useState } from 'react';
-import { GlobalStyle } from '../shared/theme/GlobalStyle.js';
 import CyberpunkOverlay from '../shared/theme/CyberpunkOverlay.jsx';
 import { RESUME_URL } from '../data/portfolio.js';
 import SkipLink from '../shared/ui/SkipLink.jsx';
@@ -49,7 +49,6 @@ export default function App() {
 
   return (
     <>
-      <GlobalStyle />
       <div className="after-hours">
         <EmberField />
         <SkipLink />

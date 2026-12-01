@@ -7,7 +7,7 @@
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
-.after-hours .study-banner-copy h2 {
+.after-hours .study-banner-copy .study-banner-title {
   font-family: var(--study-font-display);
   font-size: var(--study-text-display);
   font-weight: 400;
@@ -32,7 +32,6 @@
 }
 .after-hours
   :is(
-    .study-bio-summary,
     .career-summary,
     .career-panel > p:not(.port-eyebrow):not(.port-meta),
     .career-panel li p,
@@ -55,28 +54,14 @@
   line-height: 1.5;
   letter-spacing: 0.08em;
 }
-.after-hours
-  :is(
-    .port-meta,
-    .study-bio-facts dt,
-    .study-portrait figcaption span,
-    .career-label small,
-    .mail-delivery-note
-  ) {
+.after-hours :is(.port-meta, .career-label small, .mail-delivery-note) {
   font-family: var(--study-font-body);
   font-size: var(--study-text-small);
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: normal;
 }
-.after-hours
-  :is(
-    .study-bio-facts dd,
-    .study-portrait figcaption,
-    .mail-row,
-    .contact-composer > summary,
-    .social-row
-  ) {
+.after-hours :is(.mail-row, .contact-composer > summary, .social-row) {
   font-family: var(--study-font-body);
   font-size: var(--study-text-body);
   line-height: 1.5;

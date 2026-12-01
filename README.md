@@ -4,7 +4,7 @@
 
 # NYX / Portfolio
 
-A responsive personal portfolio built with React 19, Vite and styled-components. It presents curated projects, case studies, experience and résumé downloads, with an optional Rook portfolio assistant.
+A responsive personal portfolio built with React 19 and Vite. It presents curated projects, case studies, experience and résumé downloads, with an optional Rook portfolio assistant.
 
 [Live portfolio](https://iamnyx.dev) · [Setup](#setup) · [Configuration](#configuration) · [Deploy](#deployment) · [Checks](#checks)
 
@@ -14,8 +14,8 @@ A responsive personal portfolio built with React 19, Vite and styled-components.
 | --------- | ------------------------------------------------------------------------------------ |
 | Portfolio | Project cards, case studies, experience and contact actions                          |
 | Content   | Structured facts in `src/data/portfolio.js`                                          |
-| Design    | Responsive sections, motion and a retro/cyberpunk visual system                      |
-| Résumé    | Generated one-page PDF variants and preview                                          |
+| Design    | After Hours visual system, responsive sections, Ember field motion and optional cyberpunk theme |
+| Résumé    | Generated one-page PDF and preview                                                              |
 | Rook      | Optional same-origin portfolio Q&A, with an explicitly labeled saved-answer fallback |
 
 ## Setup
@@ -42,7 +42,7 @@ The app's configured features depend on their environment; a successful static b
 
 ## Configuration
 
-See `.env.example` and the deployment workflow for variable names. `VITE_FIREBASE_*` and `VITE_EMAILJS_*` are browser-visible configuration; missing configuration should not be presented as successful email delivery or analytics initialization.
+See `.env.example` and the deployment workflow for variable names. `VITE_FIREBASE_MEASUREMENT_ID` (fallback GA4 ID), `VITE_FOOTFALL_ENABLED`, and `VITE_EMAILJS_*` are browser-visible configuration; missing configuration should not be presented as successful email delivery or analytics initialization.
 
 The server-only Rook provider credential is `DEEPSEEK_API_KEY`. Never prefix it with `VITE_`, commit it, include it in a URL or expose it in a client bundle. Configure credentials privately; this documentation update does not call or configure a provider.
 
@@ -80,7 +80,7 @@ Read [the architecture](docs/ARCHITECTURE.md), [API contract](docs/API.md) and [
 python3 scripts/build-resume.py --output-dir public
 ```
 
-The generator uses portfolio facts and requires Node plus Python `reportlab`, `pypdf` and `pypdfium2`. Selected projects include Hermes Companion, Ara → Agent OS and Tally. Review the generated preview and both PDFs before publishing; keep claims and links tied to confirmed facts.
+The generator uses portfolio facts and requires Node plus Python `reportlab`, `pypdf` and `pypdfium2`. Review the generated PDF and preview before publishing; keep claims and links tied to confirmed facts.
 
 ## Checks
 

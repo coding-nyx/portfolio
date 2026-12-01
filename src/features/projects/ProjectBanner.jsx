@@ -21,7 +21,7 @@ export default function ProjectBanner() {
       />
       <div className="study-banner-copy">
         <p className="study-eyebrow">04 / Personal projects</p>
-        <h2>Built after hours.</h2>
+        <p className="study-banner-title">Built after hours.</p>
         <p>
           Android apps, a finance tracker
           <br className="banner-break" /> and a Linux board build.

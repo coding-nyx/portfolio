@@ -1,23 +1,53 @@
 import { skillsData, projects } from '../../data/portfolio.js';
 
 export const SKILL_GROUPS = [
-  { name: 'Mobile', skills: skillsData.filter((s) => s.category === 'Mobile'), className: 'daily' },
   {
-    name: 'App & web',
-    skills: skillsData.filter((s) => ['Language', 'Frontend', 'Backend'].includes(s.category)),
+    name: 'Mobile — iOS & Android',
+    skills: skillsData.filter((s) => s.category === 'Mobile'),
+    className: 'daily',
+  },
+  {
+    name: 'Architecture, Packaging & Data',
+    skills: skillsData.filter((s) => s.category === 'Architecture'),
     className: 'comfortable',
   },
   {
-    name: 'Systems & tooling',
-    skills: skillsData.filter((s) => ['AI', 'OS', 'General', 'Testing'].includes(s.category)),
+    name: 'Testing, CI/CD & Diagnostics',
+    skills: skillsData.filter((s) =>
+      ['Testing', 'Diagnostics', 'CI/CD', 'General'].includes(s.category),
+    ),
     className: 'systems',
+  },
+  {
+    name: 'Web, Systems & AI Tooling',
+    skills: skillsData.filter((s) =>
+      ['Language', 'Frontend', 'Backend', 'AI', 'OS'].includes(s.category),
+    ),
+    className: 'comfortable',
   },
 ];
 // Use the confirmed category data rather than inventing daily/learning claims.
 export function usedIn(skill) {
+  if (skill.experience === 'zoho-ios')
+    return [{ label: 'Zoho · iOS apps and components', href: '#experience' }];
   if (/Swift|UIKit|SPM/.test(skill.name))
     return [{ label: 'Zoho · native component work', href: '#experience' }];
-  if (/Kotlin|Android/.test(skill.name)) return [{ label: 'Hermes Companion', href: '#projects' }];
+  if (skill.id === 'rest-graphql')
+    return [
+      { label: 'Zoho · iOS apps and components', href: '#experience' },
+      { label: 'Tally', href: '#projects' },
+      { label: 'Hands', href: '#projects' },
+    ];
+  if (skill.id === 'security-storage')
+    return [
+      { label: 'Zoho · iOS apps and components', href: '#experience' },
+      { label: 'Hermes Companion', href: '#projects' },
+    ];
+  if (skill.id === 'react-native') return [{ label: 'Ara → Agent OS', href: '#projects' }];
+  if (/Kotlin|Android/.test(skill.name))
+    return projects
+      .filter((project) => project.tags.includes('Kotlin') || project.tags.includes('Android'))
+      .map((project) => ({ label: project.name, href: '#projects' }));
   if (/Linux/.test(skill.name))
     return projects
       .filter((project) => project.id === 'a0090-meta')
@@ -25,12 +55,11 @@ export function usedIn(skill) {
   if (/MCP/.test(skill.name))
     return [
       { label: 'Zoho · component integration tooling', href: '#experience' },
-      { label: 'WorkTracker', href: '#projects' },
+      ...projects
+        .filter((project) => project.tags.includes('MCP'))
+        .map((project) => ({ label: project.name, href: '#projects' })),
     ];
-  if (/Catalyst/.test(skill.name))
-    return [{ label: 'MCP hosting, internal docs and issue tracking', href: '#skills' }];
-  if (skill.experience === 'zoho-ios')
-    return [{ label: 'Zoho · iOS apps and components', href: '#experience' }];
+  if (/Catalyst/.test(skill.name)) return [];
   return projects
     .filter((p) =>
       p.tags.some(

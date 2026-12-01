@@ -150,7 +150,7 @@ export function generateFallbackResponse(messagesInput) {
     return `**${role.company} · ${role.role} · ${role.dates}**\n\n${publicText(role.description)}`;
   }
   if (
-    /\b(xcuitest|unit tests?|unit testing|ui ?automator|appium|test(?:ing)? skills|mobile testing)\b/.test(
+    /\b(xctest|xcuitest|unit tests?|unit testing|ui ?automator|appium|test(?:ing)? skills|mobile testing)\b/.test(
       query,
     )
   ) {
