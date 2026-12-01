@@ -344,7 +344,7 @@ export const profileData = {
     primaryStack: ['Swift', 'UIKit', 'SwiftUI', 'SPM'],
     paragraphs: [
       'I’m an iOS engineer in Chennai who enjoys building thoughtful, reliable software. I work across the full development process—from exploring a problem and shaping the design to implementation, performance and delivery.',
-      'At Zoho, I build reusable components and libraries for iOS apps and help teams integrate them. I also enjoy working across Android and the web, and exploring ideas through my own projects.',
+      'I like the work that makes apps easier to use and easier to build on. That might mean rethinking how navigation works on a tablet, figuring out why a screen stutters, or turning a UI pattern into a component other developers can reuse.',
       'Outside work, I’ve built an Android client for self-hosted agents, a finance tracker for my own accounts, and a Linux image for a board I couldn’t find a reproducible build for. Away from the keyboard, I’m probably playing something retro or covered in mud at an obstacle course race.',
     ],
     personalLinkLabel: 'Race photos and other interests',
