@@ -7,8 +7,15 @@
   --boot-glow: rgba(249, 115, 22, 0.8);
   --boot-name: #a1a1aa;
   --boot-track: rgba(255, 255, 255, 0.1);
-  --boot-label: #71717a;
+  --boot-label: #787881; /* 4.55:1 on --boot-background (WCAG AA). */
   --boot-counter: #d4d4d8;
+  --boot-ink: #d4d4d8;
+  --boot-card-border: rgba(255, 255, 255, 0.16);
+  --boot-card-shadow: rgba(0, 0, 0, 0.5);
+  --boot-card-edge: rgba(249, 115, 22, 0.12);
+  --boot-dot-glow: rgba(249, 115, 22, 0.7);
+  --boot-field-line: rgba(255, 255, 255, 0.22);
+  --boot-skip-hover: #e4e4e7;
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -38,6 +45,7 @@
 }
 
 .boot-screen__inner {
+  position: relative;
   width: 100%;
   max-width: 600px;
   min-width: 0;
@@ -56,6 +64,7 @@
   flex: none;
   font-size: 48px;
   font-weight: 700;
+  line-height: 1;
   color: var(--boot-wordmark);
   letter-spacing: 0.26em;
   transition: letter-spacing 0.75s cubic-bezier(0.16, 1, 0.3, 1);
@@ -87,6 +96,7 @@
 .boot-screen__name {
   flex: none;
   font-size: 20px;
+  line-height: 1;
   color: var(--boot-name);
 }
 
@@ -114,6 +124,8 @@
 .boot-screen__labels {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
   margin-top: 12px;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 11px;
@@ -125,6 +137,187 @@
 .boot-screen__counter {
   color: var(--boot-counter);
   font-variant-numeric: tabular-nums;
+}
+
+.boot-screen__windows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.boot-screen__card {
+  position: absolute;
+  width: 220px;
+  background: var(--boot-background);
+  border: 1px solid var(--boot-card-border);
+  box-shadow:
+    0 10px 28px var(--boot-card-shadow),
+    0 0 0 1px var(--boot-card-edge);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boot-screen__card--open {
+  opacity: 1;
+  transform: none;
+}
+
+.boot-screen__card-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--boot-track);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--boot-ink);
+}
+
+.boot-screen__card-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--boot-accent);
+  box-shadow: 0 0 6px var(--boot-dot-glow);
+}
+
+.boot-screen__card-body {
+  padding: 8px 10px 10px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--boot-ink);
+}
+
+.boot-screen__card-prompt {
+  margin-right: 6px;
+  color: var(--boot-accent);
+}
+
+.boot-screen__card-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.boot-screen__card-field:first-child {
+  margin-top: 0;
+}
+
+.boot-screen__card-key {
+  min-width: 3.6em;
+  color: var(--boot-name);
+}
+
+.boot-screen__card-value {
+  flex: 1;
+  height: 11px;
+  border-bottom: 1px solid var(--boot-field-line);
+}
+
+.boot-screen__card-list span {
+  display: block;
+  color: var(--boot-ink);
+}
+
+.boot-screen__card-list span + span {
+  margin-top: 2px;
+  color: var(--boot-name);
+}
+
+.boot-screen__card--rook {
+  top: -24px;
+  left: -268px;
+  width: 236px;
+}
+
+.boot-screen__card--experience {
+  top: 10px;
+  right: -268px;
+  left: auto;
+  width: 200px;
+}
+
+.boot-screen__card--projects {
+  top: 96px;
+  left: -248px;
+  width: 200px;
+}
+
+.boot-screen__card--contact {
+  top: 130px;
+  right: -248px;
+  left: auto;
+  width: 228px;
+}
+
+.boot-screen__skip {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 10000;
+  background: none;
+  border: 0;
+  padding: 12px 10px;
+  margin: 0;
+  color: var(--boot-name);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+.boot-screen .boot-screen__skip:hover,
+.boot-screen .boot-screen__skip:focus-visible {
+  color: var(--boot-skip-hover);
+  outline: none;
+  box-shadow: none;
+}
+
+@media (max-width: 1279px) {
+  .boot-screen__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .boot-screen__windows {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .boot-screen__card {
+    position: relative;
+    width: auto;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: translateY(6px);
+  }
+
+  .boot-screen__card--open {
+    transform: none;
+  }
+
+  .boot-screen__card-body {
+    font-size: 10px;
+    padding: 7px 8px 8px;
+  }
+
+  .boot-screen__skip {
+    right: 8px;
+    bottom: 8px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -144,4 +337,46 @@
     width: 24px;
     height: 42px;
   }
+}
+
+@media (max-width: 430px) {
+  .boot-screen__identity {
+    gap: 10px;
+    padding-bottom: 18px;
+  }
+
+  .boot-screen__wordmark {
+    font-size: 32px;
+    letter-spacing: 0.2em;
+  }
+
+  .boot-screen__name {
+    font-size: 15px;
+  }
+
+  .boot-screen__slash {
+    width: 22px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen__wordmark,
+  .boot-screen__slash line,
+  .boot-screen {
+    transition: none;
+  }
+}
+
+.boot-screen.boot-screen--instant {
+  /* Preserve D's short fade against the global reduced-motion reset. */
+  transition: opacity 0.08s linear !important;
+}
+
+.boot-screen--instant.boot-screen--leaving {
+  transform: none;
+}
+
+.boot-screen--instant .boot-screen__bar {
+  width: 100%;
 }

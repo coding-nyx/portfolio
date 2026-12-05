@@ -5,7 +5,11 @@ import {
   PROGRESS_MS,
   HOLD_MS,
   FADE_MS,
+  REDUCED_BEAT_MS,
+  REDUCED_FADE_MS,
+  CARD_REVEAL_SCHEDULE,
   BOOT_STORAGE_KEY,
+  openBootCards,
   bootProgress,
   formatBootCounter,
   shouldShowBootScreen,
@@ -20,16 +24,35 @@ function fakeStorage() {
   };
 }
 
-const matchMedia = (query) => {
-  assert.equal(query, '(prefers-reduced-motion: reduce)');
-  return { matches: false };
-};
-
-test('boot timings match the signed sample', () => {
+test('boot timings match variant D, including its reduced-motion beat and fade', () => {
   assert.equal(DRAW_DELAY_MS, 120);
   assert.equal(PROGRESS_MS, 1750);
   assert.equal(HOLD_MS, 200);
   assert.equal(FADE_MS, 650);
+  assert.equal(REDUCED_BEAT_MS, 160);
+  assert.equal(REDUCED_FADE_MS, 80);
+});
+
+test('cards reveal in variant D order at exact elapsed-time thresholds', () => {
+  assert.deepEqual(CARD_REVEAL_SCHEDULE, [
+    { id: 'rook', at: 0.1 },
+    { id: 'experience', at: 0.24 },
+    { id: 'projects', at: 0.38 },
+    { id: 'contact', at: 0.52 },
+  ]);
+  const ids = ['rook', 'experience', 'projects', 'contact'];
+  assert.deepEqual(openBootCards(0), []);
+  CARD_REVEAL_SCHEDULE.forEach(({ at }, index) => {
+    assert.deepEqual(openBootCards(at - 0.000001), ids.slice(0, index));
+    assert.deepEqual(openBootCards(at), ids.slice(0, index + 1));
+  });
+  assert.deepEqual(openBootCards(1), ids);
+});
+
+test('card reveals use elapsed time rather than the eased bar fraction', () => {
+  const t = 0.1;
+  assert.ok(bootProgress(t) / 100 > 0.38);
+  assert.deepEqual(openBootCards(t), ['rook']);
 });
 
 test('boot progress has exact endpoints and increases monotonically within 0–100', () => {
@@ -55,18 +78,18 @@ test('boot counter pads decimals and switches to 100 at 99.9 percent', () => {
 
 test('boot appears for fresh storage and is skipped after the session flag is set', () => {
   const storage = fakeStorage();
-  assert.equal(shouldShowBootScreen({ storage, matchMedia }), true);
+  assert.equal(shouldShowBootScreen({ storage }), true);
   storage.setItem(BOOT_STORAGE_KEY, '1');
-  assert.equal(shouldShowBootScreen({ storage, matchMedia }), false);
+  assert.equal(shouldShowBootScreen({ storage }), false);
 });
 
-test('reduced motion skips boot even when storage is unavailable', () => {
-  const storage = {
-    getItem() {
-      assert.fail('reduced motion must skip the storage read');
-    },
-  };
-  assert.equal(shouldShowBootScreen({ storage, matchMedia: () => ({ matches: true }) }), false);
+test('reduced motion still shows boot once per session', () => {
+  const storage = fakeStorage();
+  const options = { storage, matchMedia: () => ({ matches: true }) };
+  assert.equal(shouldShowBootScreen(options), true);
+  markBootScreenSeen(storage);
+  assert.equal(shouldShowBootScreen(options), false);
+  assert.equal(shouldShowBootScreen({ ...options, storage: undefined }), true);
 });
 
 test('unavailable or throwing storage allows boot', () => {
@@ -75,8 +98,8 @@ test('unavailable or throwing storage allows boot', () => {
       throw new Error('Storage denied');
     },
   };
-  assert.equal(shouldShowBootScreen({ storage, matchMedia }), true);
-  assert.equal(shouldShowBootScreen({ storage: undefined, matchMedia }), true);
+  assert.equal(shouldShowBootScreen({ storage }), true);
+  assert.equal(shouldShowBootScreen({ storage: undefined }), true);
 });
 
 test('marking boot seen sets the session flag and swallows storage errors', () => {
