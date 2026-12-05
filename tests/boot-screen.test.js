@@ -16,9 +16,55 @@ import {
   overlayFadeDelay,
   bootProgress,
   formatBootCounter,
+  shouldPreventSkipKeyDefault,
   shouldShowBootScreen,
   markBootScreenSeen,
 } from '../src/shared/ui/bootScreenModel.js';
+
+test('scroll skip keys prevent their default with no modifiers', () => {
+  for (const key of [
+    ' ',
+    'Spacebar',
+    'ArrowUp',
+    'ArrowDown',
+    'PageUp',
+    'PageDown',
+    'Home',
+    'End',
+  ]) {
+    assert.equal(shouldPreventSkipKeyDefault({ key }), true, JSON.stringify(key));
+  }
+});
+
+test('Shift+Space prevents its default, including legacy Spacebar', () => {
+  for (const key of [' ', 'Spacebar']) {
+    assert.equal(shouldPreventSkipKeyDefault({ key, shiftKey: true }), true);
+  }
+});
+
+test('Tab, Enter and Escape keep their defaults with or without Shift', () => {
+  for (const key of ['Tab', 'Enter', 'Escape']) {
+    for (const shiftKey of [false, true]) {
+      assert.equal(shouldPreventSkipKeyDefault({ key, shiftKey }), false);
+    }
+  }
+});
+
+test('Ctrl, Meta and Alt preserve scroll-key defaults, including Shift+Space', () => {
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+    for (const key of [' ', 'Spacebar', 'ArrowDown']) {
+      for (const shiftKey of [false, true]) {
+        assert.equal(shouldPreventSkipKeyDefault({ key, shiftKey, [modifier]: true }), false);
+      }
+    }
+  }
+});
+
+test('unrelated skip keys keep their defaults', () => {
+  for (const key of ['a', 's']) {
+    assert.equal(shouldPreventSkipKeyDefault({ key }), false);
+  }
+});
 
 test('aria-hidden boot overlay keeps its skip control non-focusable', () => {
   const source = readFileSync(new URL('../src/shared/ui/BootScreen.jsx', import.meta.url), 'utf8');

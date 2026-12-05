@@ -30,6 +30,13 @@ export function formatBootCounter(percent) {
   return percent >= 99.9 ? '100' : percent.toFixed(1).padStart(4, '0');
 }
 
+export function shouldPreventSkipKeyDefault({ key, ctrlKey, metaKey, altKey }) {
+  if (ctrlKey || metaKey || altKey) return false;
+  return [' ', 'Spacebar', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(
+    key,
+  );
+}
+
 export function shouldShowBootScreen({ storage }) {
   try {
     return !storage || storage.getItem(BOOT_STORAGE_KEY) === null;

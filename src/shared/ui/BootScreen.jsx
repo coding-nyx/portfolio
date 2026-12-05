@@ -12,6 +12,7 @@ import {
   overlayFadeDelay,
   bootProgress,
   formatBootCounter,
+  shouldPreventSkipKeyDefault,
   shouldShowBootScreen,
   markBootScreenSeen,
 } from './bootScreenModel.js';
@@ -134,15 +135,20 @@ export default function BootScreen() {
       };
       frame = window.requestAnimationFrame(tick);
     }
+    const handleSkipKeyDown = (event) => {
+      if (shouldPreventSkipKeyDefault(event)) event.preventDefault();
+      leave();
+    };
+
     window.addEventListener('pointerdown', leave);
     window.addEventListener('click', leave);
-    window.addEventListener('keydown', leave);
+    window.addEventListener('keydown', handleSkipKeyDown);
 
     return () => {
       cancelScheduledWork();
       window.removeEventListener('pointerdown', leave);
       window.removeEventListener('click', leave);
-      window.removeEventListener('keydown', leave);
+      window.removeEventListener('keydown', handleSkipKeyDown);
     };
   }, [visible, reducedMotion]);
 
