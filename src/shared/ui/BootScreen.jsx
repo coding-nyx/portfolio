@@ -4,10 +4,12 @@ import {
   PROGRESS_MS,
   HOLD_MS,
   FADE_MS,
+  CARD_FADE_DELAY_MS,
   REDUCED_BEAT_MS,
   REDUCED_FADE_MS,
   CARD_REVEAL_SCHEDULE,
   openBootCards,
+  overlayFadeDelay,
   bootProgress,
   formatBootCounter,
   shouldShowBootScreen,
@@ -46,37 +48,60 @@ export default function BootScreen() {
     const count = counter.current;
     const cards = Array.from(windows.current.children);
     let leaving = false;
+    let cardsOut = false;
     let frame;
     let holdTimer;
     let fadeTimer;
     let drawTimer;
+    let cardFadeTimer;
+    let overlayFadeTimer;
 
     const setProgress = (t) => {
       const percent = bootProgress(t);
       fill.style.width = `${percent.toFixed(2)}%`;
       count.textContent = formatBootCounter(percent);
       const open = openBootCards(t);
-      cards.forEach((card) => {
-        card.classList.toggle('boot-screen__card--open', open.includes(card.dataset.card));
-      });
+      if (!cardsOut) {
+        cards.forEach((card) => {
+          card.classList.toggle('boot-screen__card--open', open.includes(card.dataset.card));
+        });
+      }
       element.dataset.signal = open.length === CARD_REVEAL_SCHEDULE.length ? '1' : '0';
     };
 
-    const cancelProgress = () => {
+    const hideCards = () => {
+      if (cardsOut) return;
+      cardsOut = true;
+      cards.forEach((card) => {
+        card.classList.remove('boot-screen__card--open');
+        card.classList.add('boot-screen__card--leaving');
+      });
+    };
+
+    const cancelScheduledWork = () => {
       window.clearTimeout(drawTimer);
       window.clearTimeout(holdTimer);
+      window.clearTimeout(cardFadeTimer);
+      window.clearTimeout(overlayFadeTimer);
+      window.clearTimeout(fadeTimer);
       window.cancelAnimationFrame(frame);
     };
     const leave = () => {
       if (leaving) return;
       leaving = true;
-      cancelProgress();
+      cancelScheduledWork();
       element.dataset.complete = '1';
-      element.classList.add('boot-screen--leaving');
-      fadeTimer = window.setTimeout(
-        () => setVisible(false),
-        reducedMotion ? REDUCED_FADE_MS : FADE_MS,
-      );
+      const delay = overlayFadeDelay({ cardsOut, reducedMotion });
+      const fadeOverlay = () => {
+        element.classList.add('boot-screen--leaving');
+        fadeTimer = window.setTimeout(
+          () => setVisible(false),
+          reducedMotion ? REDUCED_FADE_MS : FADE_MS,
+        );
+      };
+      if (!reducedMotion && !cardsOut) hideCards();
+      if (delay) overlayFadeTimer = window.setTimeout(fadeOverlay, delay);
+      else fadeOverlay();
     };
 
     // Effect replay starts from the same visual state without rechecking storage.
@@ -85,6 +110,7 @@ export default function BootScreen() {
       'boot-screen--leaving',
       'boot-screen--instant',
     );
+    cards.forEach((card) => card.classList.remove('boot-screen__card--leaving'));
     delete element.dataset.complete;
     setProgress(reducedMotion ? 1 : 0);
     if (reducedMotion) {
@@ -99,7 +125,10 @@ export default function BootScreen() {
         const t = Math.min(1, (now - start) / PROGRESS_MS);
         setProgress(t);
         if (t < 1) frame = window.requestAnimationFrame(tick);
-        else holdTimer = window.setTimeout(leave, HOLD_MS);
+        else {
+          cardFadeTimer = window.setTimeout(hideCards, CARD_FADE_DELAY_MS);
+          holdTimer = window.setTimeout(leave, HOLD_MS);
+        }
       };
       frame = window.requestAnimationFrame(tick);
     }
@@ -108,8 +137,7 @@ export default function BootScreen() {
     window.addEventListener('keydown', leave);
 
     return () => {
-      cancelProgress();
-      window.clearTimeout(fadeTimer);
+      cancelScheduledWork();
       window.removeEventListener('pointerdown', leave);
       window.removeEventListener('click', leave);
       window.removeEventListener('keydown', leave);
@@ -192,15 +220,10 @@ export default function BootScreen() {
               <span className="boot-screen__card-dot" />
               contact
             </div>
-            <div className="boot-screen__card-body">
-              <div className="boot-screen__card-field">
-                <span className="boot-screen__card-key">name</span>
-                <span className="boot-screen__card-value" />
-              </div>
-              <div className="boot-screen__card-field">
-                <span className="boot-screen__card-key">message</span>
-                <span className="boot-screen__card-value" />
-              </div>
+            <div className="boot-screen__card-body boot-screen__card-form">
+              <span className="boot-screen__card-input">your name</span>
+              <span className="boot-screen__card-input">message</span>
+              <span className="boot-screen__card-send">send ↑</span>
             </div>
           </div>
         </div>

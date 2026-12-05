@@ -5,11 +5,14 @@ import {
   PROGRESS_MS,
   HOLD_MS,
   FADE_MS,
+  CARD_FADE_DELAY_MS,
+  CARD_PRE_FADE_MS,
   REDUCED_BEAT_MS,
   REDUCED_FADE_MS,
   CARD_REVEAL_SCHEDULE,
   BOOT_STORAGE_KEY,
   openBootCards,
+  overlayFadeDelay,
   bootProgress,
   formatBootCounter,
   shouldShowBootScreen,
@@ -24,16 +27,29 @@ function fakeStorage() {
   };
 }
 
-test('boot timings match variant D, including its reduced-motion beat and fade', () => {
+test('boot timings match variant D2, including its reduced-motion beat and fade', () => {
   assert.equal(DRAW_DELAY_MS, 120);
   assert.equal(PROGRESS_MS, 1750);
   assert.equal(HOLD_MS, 200);
   assert.equal(FADE_MS, 650);
+  assert.equal(CARD_FADE_DELAY_MS, 50);
+  assert.equal(CARD_PRE_FADE_MS, 150);
+  assert.equal(CARD_FADE_DELAY_MS + CARD_PRE_FADE_MS, HOLD_MS);
   assert.equal(REDUCED_BEAT_MS, 160);
   assert.equal(REDUCED_FADE_MS, 80);
 });
 
-test('cards reveal in variant D order at exact elapsed-time thresholds', () => {
+test('overlay waits for the card pre-fade only when cards are still up', () => {
+  assert.equal(overlayFadeDelay({ cardsOut: false, reducedMotion: false }), 150);
+  assert.equal(overlayFadeDelay({ cardsOut: true, reducedMotion: false }), 0);
+});
+
+test('reduced motion always bypasses the card pre-fade delay', () => {
+  assert.equal(overlayFadeDelay({ cardsOut: false, reducedMotion: true }), 0);
+  assert.equal(overlayFadeDelay({ cardsOut: true, reducedMotion: true }), 0);
+});
+
+test('cards reveal in variant D2 order at exact elapsed-time thresholds', () => {
   assert.deepEqual(CARD_REVEAL_SCHEDULE, [
     { id: 'rook', at: 0.1 },
     { id: 'experience', at: 0.24 },
