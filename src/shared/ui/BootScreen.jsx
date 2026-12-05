@@ -230,9 +230,7 @@ export default function BootScreen() {
           </div>
         </div>
       </div>
-      <button type="button" className="boot-screen__skip">
-        skip
-      </button>
+      <span className="boot-screen__skip">skip</span>
     </div>
   );
 }

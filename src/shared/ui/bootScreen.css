@@ -321,11 +321,8 @@
   cursor: pointer;
 }
 
-.boot-screen .boot-screen__skip:hover,
-.boot-screen .boot-screen__skip:focus-visible {
+.boot-screen .boot-screen__skip:hover {
   color: var(--boot-skip-hover);
-  outline: none;
-  box-shadow: none;
 }
 
 @media (max-width: 1279px) {

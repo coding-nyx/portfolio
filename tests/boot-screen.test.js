@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   DRAW_DELAY_MS,
   PROGRESS_MS,
@@ -18,6 +19,15 @@ import {
   shouldShowBootScreen,
   markBootScreenSeen,
 } from '../src/shared/ui/bootScreenModel.js';
+
+test('aria-hidden boot overlay keeps its skip control non-focusable', () => {
+  const source = readFileSync(new URL('../src/shared/ui/BootScreen.jsx', import.meta.url), 'utf8');
+  const skip = source.match(/<(span|div)\b[^>]*\bclassName="boot-screen__skip"[^>]*>/);
+  assert.ok(skip, 'skip control must be a span or div');
+  assert.doesNotMatch(source, /<button\b/i);
+  assert.doesNotMatch(skip[0], /\btabindex\s*=/i);
+  assert.match(source, /<div\s+className=\{`boot-screen\$\{[^>]*\baria-hidden="true"/);
+});
 
 function fakeStorage() {
   const values = new Map();
