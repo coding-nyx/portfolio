@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import CyberpunkOverlay from '../shared/theme/CyberpunkOverlay.jsx';
 import { RESUME_URL } from '../data/portfolio.js';
 import SkipLink from '../shared/ui/SkipLink.jsx';
+import BootScreen from '../shared/ui/BootScreen.jsx';
 import { scheduleVisitAnalytics } from '../services/analytics.js';
 import HeroSection from '../features/profile/HeroSection.jsx';
 import BioSection from '../features/profile/BioSection.jsx';
@@ -49,6 +50,7 @@ export default function App() {
 
   return (
     <>
+      <BootScreen />
       <div className="after-hours">
         <EmberField />
         <SkipLink />

@@ -1,0 +1,147 @@
+.boot-screen {
+  --boot-background: #09090b;
+  --boot-wordmark: #fff;
+  --boot-accent: #f97316;
+  --boot-accent-light: #fb923c;
+  --boot-accent-soft: rgba(249, 115, 22, 0.3);
+  --boot-glow: rgba(249, 115, 22, 0.8);
+  --boot-name: #a1a1aa;
+  --boot-track: rgba(255, 255, 255, 0.1);
+  --boot-label: #71717a;
+  --boot-counter: #d4d4d8;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background: var(--boot-background);
+  font-family:
+    'Inter',
+    -apple-system,
+    sans-serif;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s;
+}
+
+.boot-screen--leaving {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.boot-screen__inner {
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+}
+
+.boot-screen__identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  white-space: nowrap;
+}
+
+.boot-screen__wordmark {
+  flex: none;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--boot-wordmark);
+  letter-spacing: 0.26em;
+  transition: letter-spacing 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boot-screen--drawing .boot-screen__wordmark {
+  letter-spacing: -0.03em;
+}
+
+.boot-screen__slash {
+  flex: none;
+  width: 30px;
+  height: 52px;
+}
+
+.boot-screen__slash line {
+  stroke: var(--boot-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boot-screen--drawing .boot-screen__slash line {
+  stroke-dashoffset: 0;
+}
+
+.boot-screen__name {
+  flex: none;
+  font-size: 20px;
+  color: var(--boot-name);
+}
+
+.boot-screen__track {
+  position: relative;
+  height: 1px;
+  background: var(--boot-track);
+}
+
+.boot-screen__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--boot-accent-soft),
+    var(--boot-accent),
+    var(--boot-accent-light)
+  );
+  box-shadow: 0 0 12px var(--boot-glow);
+}
+
+.boot-screen__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--boot-label);
+  white-space: nowrap;
+}
+
+.boot-screen__counter {
+  color: var(--boot-counter);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .boot-screen__identity {
+    gap: 12px;
+  }
+
+  .boot-screen__wordmark {
+    font-size: 38px;
+  }
+
+  .boot-screen__name {
+    font-size: 16px;
+  }
+
+  .boot-screen__slash {
+    width: 24px;
+    height: 42px;
+  }
+}
