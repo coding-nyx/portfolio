@@ -72,6 +72,7 @@ export default function BootScreen() {
     const hideCards = () => {
       if (cardsOut) return;
       cardsOut = true;
+      element.classList.add('boot-screen--chrome-out');
       cards.forEach((card) => {
         card.classList.remove('boot-screen__card--open');
         card.classList.add('boot-screen__card--leaving');
@@ -107,6 +108,7 @@ export default function BootScreen() {
     // Effect replay starts from the same visual state without rechecking storage.
     element.classList.remove(
       'boot-screen--drawing',
+      'boot-screen--chrome-out',
       'boot-screen--leaving',
       'boot-screen--instant',
     );

@@ -46,6 +46,17 @@
   pointer-events: none;
 }
 
+.boot-screen__inner,
+.boot-screen__skip {
+  transition: opacity 0.15s ease;
+}
+
+.boot-screen--chrome-out .boot-screen__inner,
+.boot-screen--chrome-out .boot-screen__skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .boot-screen__inner {
   position: relative;
   width: 100%;
